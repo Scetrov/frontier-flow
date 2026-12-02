@@ -9,7 +9,7 @@
         "@mysten/dapp-kit-react": "2.1.45",
         "@mysten/sui": "2.39.1",
         "@mysten/wallet-standard": "0.21.38",
-        "@mysten/walrus": "1.2.39",
+        "@mysten/walrus": "2.0.1",
         "@netlify/functions": "^6.1.1",
         "@tanstack/react-query": "^5.108.0",
         "@types/dagre": "^0.7.53",
@@ -177,7 +177,7 @@
 
     "@mysten/wallet-standard": ["@mysten/wallet-standard@0.21.38", "", { "dependencies": { "@wallet-standard/core": "1.1.2" }, "peerDependencies": { "@mysten/sui": "^2.39.1" } }, "sha512-JPmrqnNTTIL2fklJu+P9pht29he7fAV7oBhH2zG2l8WibYWPfLfesWa4jVRvvV7+AhyKqhzYY58nC7CFCpddHw=="],
 
-    "@mysten/walrus": ["@mysten/walrus@1.2.39", "", { "dependencies": { "@mysten/bcs": "^2.1.4", "@mysten/utils": "^0.4.2", "@mysten/walrus-wasm": "^0.3.1", "dataloader": "^2.2.3" }, "peerDependencies": { "@mysten/sui": "^2.39.1" } }, "sha512-VUbcHJIThlZxHpPLgAkQ0wwwl8uZDvTidXu9ASdcddvjGiR1kJVgSFrBZo6o6n8ErvO75hSdKNBMdRQXQStVfg=="],
+    "@mysten/walrus": ["@mysten/walrus@2.0.1", "", { "dependencies": { "@mysten/bcs": "^2.1.4", "@mysten/utils": "^0.4.2", "@mysten/walrus-wasm": "^0.3.1", "dataloader": "^2.2.3" }, "peerDependencies": { "@mysten/sui": "^3.0.1" } }, "sha512-y1mdYnKXtgA27ndQ1GZmPTWURcI7vp/JkAfhvXmUMBq/dD0AfvdR9SPoMOJqkmP4X0RP6uogRmL3WMbWEWonhQ=="],
 
     "@mysten/walrus-wasm": ["@mysten/walrus-wasm@0.3.1", "", {}, "sha512-d+6M4xuZnkhOmLCinpe8F21pxpZ9QDZzw/QWXa9R1h0DM2iqfovfhLeT4ZaUj1pbp5mQ5C/3LJtfppjKhvynig=="],
 
