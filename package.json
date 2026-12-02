@@ -44,7 +44,7 @@
   "dependencies": {
     "@netlify/functions": "^6.1.1",
     "@mysten/dapp-kit-core": "1.6.43",
-    "@mysten/dapp-kit-react": "2.1.45",
+    "@mysten/dapp-kit-react": "3.0.1",
     "@mysten/sui": "2.39.1",
     "@mysten/wallet-standard": "0.21.38",
     "@mysten/walrus": "1.2.39",
