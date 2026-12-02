@@ -6,7 +6,7 @@ type DiagnosticNetwork = "localnet" | "testnet" | "mainnet" | "devnet";
 
 /** Maintained diagnostic access. There is no JSON-RPC fallback. */
 export function createDiagnosticGrpcClient(url: string, network: DiagnosticNetwork = "localnet"): SuiGrpcClient {
-  return new SuiGrpcClient({ baseUrl: url, network });
+  return new SuiGrpcClient({ baseUrl: url, network, format: "text" });
 }
 
 export async function executeDiagnosticTransaction(client: SuiGrpcClient, transaction: Transaction, signer: Signer) {

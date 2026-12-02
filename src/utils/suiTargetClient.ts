@@ -24,12 +24,14 @@ export function createSuiTargetClient(target: Pick<DeploymentTarget, "networkFam
   }
   const network = target.networkFamily === "local" ? "localnet" : "testnet";
   const { abort, timeout } = requestOptions;
-  if (!abort) return new SuiGrpcClient({ network, baseUrl: target.rpcUrl, timeout });
+  // Preserve the existing gRPC-web text protocol for configured endpoints.
+  const transportOptions = { baseUrl: target.rpcUrl, timeout, format: "text" as const };
+  if (!abort) return new SuiGrpcClient({ network, ...transportOptions });
 
   // The SDK drops constructor-level abort. Apply this operation's signal after
   // native/Core call options are merged, so even an undefined per-call signal
   // cannot erase it. An explicit caller signal must remain effective too.
-  const transport = new GrpcWebFetchTransport({ baseUrl: target.rpcUrl, timeout });
+  const transport = new GrpcWebFetchTransport(transportOptions);
   const scopedTransport: RpcTransport = {
     mergeOptions(options) {
       const merged = transport.mergeOptions(options);

@@ -1,4 +1,5 @@
 import { bcs } from "@mysten/sui/bcs";
+import { GrpcTypes } from "@mysten/sui/grpc";
 import { normalizeStructTag, normalizeSuiAddress, toBase64 } from "@mysten/sui/utils";
 import { useEffect, useMemo, useState } from "react";
 
@@ -58,7 +59,8 @@ function createDiscoveryClient(targetId: StoredDeploymentState["targetId"], sign
   const client = getSuiTargetClient(targetId, { timeout: 8_000, abort: signal });
   return {
     listOwnedObjects: client.listOwnedObjects.bind(client),
-    getPackage: client.movePackageService.getPackage.bind(client.movePackageService),
+    getPackage: ({ packageId }, options) =>
+      client.movePackageService.getPackage(GrpcTypes.GetPackageRequest.create({ packageId }), options),
   };
 }
 
