@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { bcs } from "@mysten/sui/bcs";
 import { GrpcTypes } from "@mysten/sui/grpc";
-import { normalizeSuiAddress, toBase64 } from "@mysten/sui/utils";
+import { fromBase64, normalizeSuiAddress, toBase64 } from "@mysten/sui/utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { loadAuthorizationContractsFromUpgradeCaps, resolveSharedAuthorizationContract, useAuthorizationContracts, type AuthorizationContractDiscoveryClient } from "../hooks/useAuthorizationContracts";
@@ -35,9 +35,10 @@ describe("gRPC authorization package discovery", () => {
       const path = new URL(request.url).pathname;
       paths.push(path);
       expect(request.method).toBe("POST");
-      expect(request.headers.get("content-type")).toContain("application/grpc-web");
+      expect(request.headers.get("content-type")).toContain("application/grpc-web-text");
       expect(request.headers.get("grpc-timeout")).toBe("8000m");
-      expect(await request.text()).not.toContain("jsonrpc");
+      const body = await request.text();
+      expect(body).not.toContain("jsonrpc");
       if (path.endsWith("/ListOwnedObjects")) {
         pages += 1;
         return grpcResponse(GrpcTypes.ListOwnedObjectsResponse.toBinary(GrpcTypes.ListOwnedObjectsResponse.create({
@@ -47,6 +48,11 @@ describe("gRPC authorization package discovery", () => {
         })));
       }
       expect(path).toBe("/sui.rpc.v2.MovePackageService/GetPackage");
+      const frame = fromBase64(body);
+      const payloadLength = new DataView(frame.buffer, frame.byteOffset, frame.byteLength).getUint32(1);
+      const packageRequest = GrpcTypes.GetPackageRequest.fromBinary(frame.subarray(5, 5 + payloadLength));
+      expect(packageRequest.packageId).toBe(PACKAGE);
+      expect(packageRequest.selector).toEqual({ oneofKind: undefined });
       return grpcResponse(GrpcTypes.GetPackageResponse.toBinary(GrpcTypes.GetPackageResponse.create({ package: {
         storageId: PACKAGE, originalId: PACKAGE, version: 1n,
         modules: [{ name: "starter_contract", datatypes: [{ name: "TurretAuth", module: "starter_contract" }], functions: [{ name: "get_target_priority_list" }] }],

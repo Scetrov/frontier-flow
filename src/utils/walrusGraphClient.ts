@@ -16,6 +16,7 @@ export function createWalrusGraphClient(config: Partial<WalrusGraphConfig> = {})
   const suiClient = new SuiGrpcClient({
     network: resolvedConfig.network,
     baseUrl: resolvedConfig.suiRpcUrl,
+    format: "text",
   });
   const client = suiClient.$extend(
     walrus({

@@ -53,7 +53,7 @@ function serveSimulation({ success = true, missingEffects = false, name = "vecto
     const length = new DataView(frames.buffer, frames.byteOffset, frames.byteLength).getUint32(1);
     requests.push(GrpcTypes.SimulateTransactionRequest.fromBinary(frames.slice(5, 5 + length)));
     return grpcResponse(GrpcTypes.SimulateTransactionResponse.create({
-      transaction: { effects: missingEffects ? undefined : { status: { success }, epoch: 1n } },
+      transaction: { transaction: { sender: SENDER }, effects: missingEffects ? undefined : { status: { success }, epoch: 1n } },
       commandOutputs: [{}, { returnValues: omitReturn ? [] : [{ value: { name, value: bytes } }] }],
     }));
   });
@@ -86,6 +86,7 @@ describe("gRPC read-only turret simulation", () => {
     expect(requests[0].transaction?.sender).toBe(SENDER);
     expect(requests[0].readMask?.paths).toContain("command_outputs");
     expect(requests[0].readMask?.paths).toContain("transaction.effects");
+    expect(requests[0].readMask?.paths).toContain("transaction.transaction.sender");
   });
 
   it.each([

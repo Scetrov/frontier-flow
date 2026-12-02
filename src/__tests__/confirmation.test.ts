@@ -117,7 +117,7 @@ describe("confirmPublishedPackage", () => {
       expect(request.headers.get("content-type")).toContain("application/grpc-web");
       expect(request.headers.get("grpc-timeout")).toBe("8000m");
       if (path.endsWith("/GetTransaction")) return Promise.resolve(grpcResponse(GrpcTypes.GetTransactionResponse.toBinary(GrpcTypes.GetTransactionResponse.create({ transaction: {
-        digest: TEST_TRANSACTION_DIGEST, effects: { status: { success: true }, epoch: 1n, transactionDigest: TEST_TRANSACTION_DIGEST,
+        digest: TEST_TRANSACTION_DIGEST, transaction: { sender: `0x${"1".repeat(64)}` }, effects: { status: { success: true }, epoch: 1n, transactionDigest: TEST_TRANSACTION_DIGEST,
           changedObjects: [{ objectId: TEST_PUBLISHED_PACKAGE, outputState: GrpcTypes.ChangedObject_OutputObjectState.PACKAGE_WRITE, idOperation: GrpcTypes.ChangedObject_IdOperation.CREATED }] },
       } }))));
       expect(path).toBe("/sui.rpc.v2.MovePackageService/GetDatatype");

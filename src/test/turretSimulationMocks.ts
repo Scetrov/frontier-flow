@@ -15,7 +15,7 @@ export function createJsonResponse(body: unknown, init: ResponseInit = {}): Resp
 export function createGrpcSimulationResponseBody(returnedBytes: readonly number[], error?: string): string {
   const wrappedBytes = bcs.vector(bcs.U8).serialize(Array.from(returnedBytes)).toBytes();
   const response = GrpcTypes.SimulateTransactionResponse.create({
-    transaction: { effects: { status: { success: error === undefined, ...(error !== undefined ? { error: { description: error } } : {}) }, epoch: 1n } },
+    transaction: { transaction: { sender: `0x${"1".repeat(64)}` }, effects: { status: { success: error === undefined, ...(error !== undefined ? { error: { description: error } } : {}) }, epoch: 1n } },
     commandOutputs: [{}, { returnValues: [{ value: { name: "vector<u8>", value: wrappedBytes } }] }],
   });
   const protobuf = GrpcTypes.SimulateTransactionResponse.toBinary(response);

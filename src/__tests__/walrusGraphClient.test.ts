@@ -45,6 +45,7 @@ describe("walrusGraphClient", () => {
     expect(constructedClients).toEqual([{
       network: "testnet",
       baseUrl: getWalrusGraphConfig().suiRpcUrl,
+      format: "text",
     }]);
     expect(getWalrusGraphConfig().suiRpcUrl).toBe("https://fullnode.testnet.sui.io:443");
     expect(JSON.stringify(constructedClients)).not.toContain("127.0.0.1");
