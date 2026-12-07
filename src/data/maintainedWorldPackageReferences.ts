@@ -14,6 +14,10 @@ export interface MaintainedWorldPackageReference {
   readonly lastVerifiedOn: string;
 }
 
+// Upstream moved main to the incompatible v1 model in world-contracts#316.
+// The v0 tag preserves its final legacy World publication records.
+export const PUBLISHED_WORLD_PACKAGE_MANIFEST_URL = "https://raw.githubusercontent.com/evefrontier/world-contracts/v0/contracts/world/Published.toml";
+
 export const RESOURCE_SOURCE = "https://docs.evefrontier.com/tools/resources";
 export const LAST_VERIFIED_ON = "2026-10-18";
 

@@ -124,8 +124,8 @@ function createCoherentFetchClient(): FetchClient {
     fetch: vi.fn((input: string | URL | Request, init?: RequestInit) => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
 
-      // Current manifest (main branch)
-      if (url.includes("/main/contracts/world/Published.toml")) {
+      // Final v0 publication manifest
+      if (url.includes("/v0/contracts/world/Published.toml")) {
         return Promise.resolve(createManifestResponse(COHERENT_MANIFEST));
       }
 
@@ -161,13 +161,13 @@ describe("check-world-package-references", () => {
   });
 
   describe("manifest drift", () => {
-    it("fails when current manifest has different published-at", async () => {
+    it("fails when the v0 publication manifest has a different published-at", async () => {
       const graphqlHandler = createGraphQLHandler();
       const client: FetchClient = {
         fetch: vi.fn((input: string | URL | Request, init?: RequestInit) => {
           const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
 
-          if (url.includes("/main/contracts/world/Published.toml")) {
+          if (url.includes("/v0/contracts/world/Published.toml")) {
             const drifted = COHERENT_MANIFEST.replace(
               "0x7be18d6294e533bedd9a5d70a96ce8d9d4b87a7c74188ba65d3fe966bbed9d92",
               "0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
@@ -194,7 +194,7 @@ describe("check-world-package-references", () => {
         (r) => r.layer === "current-manifest" && r.targetId === "testnet:stillness" && !r.passed,
       );
       expect(manifestResult).toBeDefined();
-      expect(manifestResult?.message).toContain("drifted");
+      expect(manifestResult?.message).toContain("published-at: expected");
     });
   });
 
@@ -205,7 +205,7 @@ describe("check-world-package-references", () => {
         fetch: vi.fn((input: string | URL | Request, init?: RequestInit) => {
           const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
 
-          if (url.includes("/main/contracts/world/Published.toml")) {
+          if (url.includes("/v0/contracts/world/Published.toml")) {
             return Promise.resolve(createManifestResponse(COHERENT_MANIFEST));
           }
 
@@ -259,7 +259,7 @@ describe("check-world-package-references", () => {
         fetch: vi.fn((input: string | URL | Request, init?: RequestInit) => {
           const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
 
-          if (url.includes("/main/contracts/world/Published.toml")) {
+          if (url.includes("/v0/contracts/world/Published.toml")) {
             return Promise.resolve(createManifestResponse(COHERENT_MANIFEST));
           }
           if (url.includes("/d3c7016b48a796ee70ecff7b892316f2d0170282/contracts/world/Published.toml")) {
@@ -307,7 +307,7 @@ describe("check-world-package-references", () => {
         fetch: vi.fn((input: string | URL | Request) => {
           const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
 
-          if (url.includes("/main/contracts/world/Published.toml") || url.includes("/d3c7016b48a796ee70ecff7b892316f2d0170282/")) {
+          if (url.includes("/v0/contracts/world/Published.toml") || url.includes("/d3c7016b48a796ee70ecff7b892316f2d0170282/")) {
             return Promise.resolve(createManifestResponse(COHERENT_MANIFEST));
           }
           if (isSuiTestnetGraphQlEndpoint(url)) {
