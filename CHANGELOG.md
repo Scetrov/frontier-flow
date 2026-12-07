@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. Releases are managed by [release-please](https://github.com/googleapis/release-please) from Conventional Commit messages.
 
+## [0.13.6](https://github.com/Scetrov/frontier-flow/compare/v0.13.5...v0.13.6) (2026-12-07)
+
+
+### Bug Fixes
+
+* verify World references against the final v0 manifest ([#175](https://github.com/Scetrov/frontier-flow/issues/175)) ([b9ccdac](https://github.com/Scetrov/frontier-flow/commit/b9ccdac92051fd29ff76cd89da497b40310897aa))
+
 ## [0.13.5](https://github.com/Scetrov/frontier-flow/compare/v0.13.4...v0.13.5) (2026-11-25)
 
 
