@@ -27,10 +27,14 @@ When determining the correct configuration for a maintained remote target, consu
 
 | Priority | Source | Authority for |
 |----------|--------|---------------|
-| 1 | Published `Published.toml` | Package identity (`published-at`, `original-id`) |
+| 1 | Published `Published.toml` for the supported contract generation | Package identity (`published-at`, `original-id`) |
 | 2 | Sui testnet GraphQL | Registry objects, registry types, registry lineage |
 | 3 | Matching repository tags in `world-contracts` | Source provenance (source tag) |
 | 4 | EVE Resource documentation | Corroborating information (may lag) |
+
+**Legacy World baseline:** Frontier Flow's Stillness and Utopia bundles use the v0 World contracts. Upstream [removed that model from `main` when it promoted v1](https://github.com/evefrontier/world-contracts/pull/316) and preserved the final v0 publication records at [`v0/contracts/world/Published.toml`](https://github.com/evefrontier/world-contracts/blob/v0/contracts/world/Published.toml). Use that manifest for the legacy publication check. It is a historical baseline, not a live feed or proof that either game environment still uses v0. Adopting v1 requires a separate compatibility review; do not substitute v1 component IDs into a v0 bundle.
+
+The `v0` tag is the publication baseline only. Each bundle's `sourceVersionTag` still identifies the exact source used for dependency resolution and compilation (§4).
 
 **Key principle:** The checked-in `PackageReferenceBundle` in `src/data/packageReferences.ts` is the single source of truth for the active configuration. Remote `Published.toml` data is observational only and must not be partially merged into the active bundle.
 
@@ -147,7 +151,7 @@ bun run check:world-package-references
 
 This checks four layers for each target:
 
-1. **Current manifest:** Upstream `Published.toml` on `main` matches the checked-in bundle
+1. **Legacy publication manifest (`current-manifest`):** Upstream's final v0 `Published.toml` matches the checked-in bundle
 2. **Source provenance:** The pinned tag's `Published.toml` matches the checked-in bundle
 3. **Cache alignment:** Deploy-cache manifest maps to the correct snapshot with correct structure
 4. **On-chain coherence:** Sui testnet contains the package and registry objects with correct lineage
@@ -201,10 +205,10 @@ The GitHub Actions workflow `.github/workflows/world-package-integrity.yml` runs
 
 1. **Check the job summary** on GitHub Actions for target-level diagnostics.
 2. **Determine the cause:**
-   - If `current-manifest` or `source-tag` layer fails → upstream has changed. Follow §2–§8 to update the bundle.
+   - If `current-manifest` or `source-tag` fails → distinguish a missing or unreachable manifest from an actual metadata mismatch. Confirm the authoritative manifest for the supported contract generation (§1). Follow §2–§8 only if a change to the supported publication is confirmed; a moved manifest does not by itself require bundle or cache changes.
    - If `deploy-cache` layer fails → cache metadata is out of sync. Follow §6 to regenerate.
    - If `on-chain` layer fails → registry objects have moved or package is unavailable. Check Sui testnet directly.
    - If all layers report "unreachable" → external services (GitHub or Sui testnet) are temporarily unavailable. Retry later.
 3. **Run locally** to confirm: `bun run check:world-package-references`
-4. **Open a pull request** with the atomic update.
+4. **Open a pull request** with the verified fix. If a publication changed, include the atomic bundle update.
 5. **Never auto-commit** in response to a scheduled failure — review and update manually.

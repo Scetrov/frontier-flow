@@ -6,6 +6,7 @@ import { getSuiTargetClient } from "../utils/suiTargetClient";
 import {
   MAINTAINED_REMOTE_TARGET_IDS,
   MAINTAINED_WORLD_PACKAGE_REFERENCES,
+  PUBLISHED_WORLD_PACKAGE_MANIFEST_URL,
   type MaintainedRemoteTargetId,
 } from "./maintainedWorldPackageReferences";
 import { parsePublishedManifestStrict } from "./publishedManifestParser";
@@ -20,7 +21,7 @@ import {
 } from "./localEnvironment";
 
 const RAW_GITHUB_HOSTNAME = "raw.githubusercontent.com";
-export const PUBLISHED_WORLD_PACKAGE_MANIFEST_URL = "https://raw.githubusercontent.com/evefrontier/world-contracts/main/contracts/world/Published.toml";
+export { PUBLISHED_WORLD_PACKAGE_MANIFEST_URL };
 export const WORLD_PACKAGE_OVERRIDE_STORAGE_KEY = "frontier-flow:world-package-overrides";
 
 let cachedBundleMap: ReadonlyMap<PackageReferenceBundle["targetId"], PackageReferenceBundle> | null = null;

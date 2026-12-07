@@ -50,8 +50,9 @@ toolchain-version = "1.68.0"
     });
   });
 
-  it("returns strict observed metadata without applying overrides to the resolved bundle", async () => {
-    const fetchFn: typeof fetch = (_input) => {
+  it("observes the final v0 publication manifest without modifying the resolved bundle", async () => {
+    const fetchFn: typeof fetch = (input) => {
+      expect(input).toBe("https://raw.githubusercontent.com/evefrontier/world-contracts/v0/contracts/world/Published.toml");
       return Promise.resolve(new Response(`
 [published.testnet_stillness]
 published-at = "0xaaa"
@@ -105,7 +106,7 @@ toolchain-version = "1.68.0"
     const fetchFn: typeof fetch = (input, init) => {
       const requestedUrl = input instanceof URL ? input.href : typeof input === "string" ? input : input.url;
 
-      expect(requestedUrl).toBe("https://api.github.com/repos/evefrontier/world-contracts/contents/contracts/world/Published.toml?ref=main");
+      expect(requestedUrl).toBe("https://api.github.com/repos/evefrontier/world-contracts/contents/contracts/world/Published.toml?ref=v0");
       expect(new Headers(init?.headers).get("Authorization")).toBe("Bearer test-token");
       expect(new Headers(init?.headers).get("Accept")).toBe("application/vnd.github.raw");
 

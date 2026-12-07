@@ -4,7 +4,7 @@
  * Repository integrity validation for maintained World package references.
  *
  * Checks each maintained remote target against four validation layers:
- *   1. Current manifest: upstream Published.toml on main matches checked-in bundle
+ *   1. Legacy manifest: upstream's final v0 Published.toml matches checked-in bundle
  *   2. Source provenance: pinned tag contains matching publication metadata
  *   3. Cache alignment: deploy-cache manifest maps to the correct snapshot
  *   4. On-chain coherence: Sui testnet package and registry objects are valid
@@ -18,6 +18,7 @@ import { readFile } from "node:fs/promises";
 import { resolve as resolvePath } from "node:path";
 import {
   MAINTAINED_WORLD_PACKAGE_REFERENCES,
+  PUBLISHED_WORLD_PACKAGE_MANIFEST_URL,
   type MaintainedWorldPackageReference,
 } from "../src/data/maintainedWorldPackageReferences";
 import { parsePublishedManifestStrict } from "../src/data/publishedManifestParser";
@@ -100,7 +101,7 @@ async function fetchWithRetries(
   throw lastError ?? new Error(`Exhausted ${MAX_RETRIES} retries for ${url}`);
 }
 
-// ---- Layer 1: Current manifest check ----
+// ---- Layer 1: Final legacy publication manifest check ----
 
 async function checkCurrentManifest(
   client: FetchClient,
@@ -118,7 +119,7 @@ async function checkCurrentManifest(
     return results;
   }
 
-  const url = `${RAW_GITHUB_HOST}/evefrontier/world-contracts/main/contracts/world/Published.toml`;
+  const url = PUBLISHED_WORLD_PACKAGE_MANIFEST_URL;
 
   try {
     const response = await fetchWithRetries(client, url);
@@ -127,7 +128,7 @@ async function checkCurrentManifest(
         passed: false,
         targetId: target.targetId,
         layer: "current-manifest",
-        message: `Failed to fetch current manifest: HTTP ${response.status}`,
+        message: `Failed to fetch final v0 publication manifest: HTTP ${response.status}`,
       });
       return results;
     }
@@ -139,7 +140,7 @@ async function checkCurrentManifest(
         passed: false,
         targetId: target.targetId,
         layer: "current-manifest",
-        message: `Malformed current manifest: ${parsed.errors.map((error) => error.message).join("; ")}`,
+        message: `Malformed final v0 publication manifest: ${parsed.errors.map((error) => error.message).join("; ")}`,
       });
       return results;
     }
@@ -169,8 +170,8 @@ async function checkCurrentManifest(
       targetId: target.targetId,
       layer: "current-manifest",
       message: allMatch
-        ? `Current manifest matches checked-in bundle for ${target.targetId}`
-        : `Current manifest drifted for ${target.targetId}:\n${drifted.join("\n")}`,
+        ? `Final v0 publication manifest matches checked-in bundle for ${target.targetId}`
+        : `Final v0 publication manifest differs for ${target.targetId}:\n${drifted.join("\n")}`,
     });
   } catch (error) {
     results.push({
