@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Confinium Mono Web";
+  src: url("/fonts/ConfiniumMono-Variable.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 90%;
+}
+
 :root {
   /* Brand */
   --brand-orange: #ff4700;
@@ -86,7 +95,8 @@ button,
 }
 
 .font-heading {
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
+  text-transform: uppercase;
 }
 
 .ff-canvas {
@@ -212,7 +222,7 @@ button,
   align-self: stretch;
   min-width: 0;
   min-height: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.62rem;
   line-height: 1;
   letter-spacing: 0.16em;
@@ -246,7 +256,7 @@ button,
 
 .ff-contract-panel__eyebrow {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -255,7 +265,7 @@ button,
 
 .ff-contract-panel__title {
   margin: 0.75rem 0 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 1.25rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -289,7 +299,7 @@ button,
 }
 
 .ff-contract-bar__label {
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.62rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -331,7 +341,7 @@ button,
   gap: 0.5rem;
   min-height: 2.5rem;
   padding: 0.65rem 0.9rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -364,7 +374,7 @@ button,
   background: transparent;
   padding: 0.75rem 0.9rem;
   color: var(--cream-white);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -433,9 +443,10 @@ button,
   border: 1px solid var(--ui-border-dark);
   background: rgba(26, 10, 10, 0.9);
   color: var(--cream-white);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 1rem;
   line-height: 1;
+  text-transform: uppercase;
   cursor: pointer;
   transition:
     border-color 160ms ease,
@@ -495,7 +506,7 @@ button,
 
 .ff-tutorial__eyebrow {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.62rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -504,7 +515,7 @@ button,
 
 .ff-tutorial__title {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.92rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -527,7 +538,7 @@ button,
   background: rgba(26, 10, 10, 0.85);
   color: var(--cream-white);
   padding: 0.65rem 0.9rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -590,7 +601,7 @@ button,
 .ff-transfer-dialog__eyebrow,
 .ff-transfer-dialog__label {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.62rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -599,7 +610,7 @@ button,
 
 .ff-transfer-dialog__title {
   margin: 0.6rem 0 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 1rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -621,7 +632,7 @@ button,
   gap: 0.5rem;
   min-height: 2.25rem;
   padding: 0.55rem 0.8rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -693,7 +704,7 @@ button,
 
 .ff-privacy-banner__eyebrow {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -713,7 +724,7 @@ button,
   border: 1px solid var(--ui-border-dark);
   background: rgba(255, 71, 0, 0.08);
   color: var(--cream-white);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -746,7 +757,7 @@ button,
   border: 1px solid var(--ui-border-dark);
   background: rgba(26, 10, 10, 0.9);
   padding: 0.65rem 0.9rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -882,7 +893,7 @@ button,
   padding: 0.75rem 2.5rem 0.75rem 0.9rem;
   color: var(--cream-white);
   cursor: pointer;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-align: left;
@@ -936,7 +947,7 @@ button,
   background: rgba(22, 28, 40, 0.94);
   color: var(--cream-white);
   cursor: pointer;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   padding: 0.75rem 0.8rem;
@@ -1055,7 +1066,7 @@ button,
 
 .ff-local-environment-modal__label {
   color: var(--cream-white);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1153,7 +1164,7 @@ button,
   border: 1px solid transparent;
   background: transparent;
   padding: 0.65rem 0.75rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-align: left;
@@ -1218,7 +1229,7 @@ button,
 }
 
 .ff-deployment-modal__eyebrow {
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -1227,7 +1238,7 @@ button,
 
 .ff-deployment-modal__title {
   margin-top: 0.5rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 1.1rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1267,9 +1278,10 @@ button,
 }
 
 .ff-deployment-modal__detail {
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
@@ -1325,9 +1337,10 @@ button,
   align-items: center;
   justify-content: center;
   min-width: 1rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.85rem;
   line-height: 1;
+  text-transform: uppercase;
   color: var(--text-secondary);
 }
 
@@ -1340,7 +1353,7 @@ button,
 }
 
 .ff-deployment-modal__stage-label {
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1374,7 +1387,7 @@ button,
 .ff-authorization-modal__summary-label,
 .ff-authorization-modal__row-status {
   display: block;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1388,8 +1401,9 @@ button,
   display: block;
   margin-top: 0.4rem;
   color: var(--cream-white);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 1.1rem;
+  text-transform: uppercase;
 }
 
 .ff-authorization-modal__rows {
@@ -1432,7 +1446,8 @@ button,
   height: 1.4rem;
   border: 1px solid rgba(250, 250, 229, 0.18);
   color: var(--cream-white);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
+  text-transform: uppercase;
 }
 
 .ff-authorization-modal__row--confirmed .ff-authorization-modal__row-indicator {
@@ -1464,7 +1479,8 @@ button,
 .ff-authorization-modal__row-title,
 .ff-authorization-modal__completion-note {
   color: var(--cream-white);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
+  text-transform: uppercase;
 }
 
 .ff-authorization-modal__row-title {
@@ -1517,7 +1533,7 @@ button,
   border: 1px solid transparent;
   background: transparent;
   padding: 0.55rem 0.9rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1674,7 +1690,7 @@ button,
 }
 
 .ff-compilation-status__label {
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1708,9 +1724,10 @@ button,
   background: rgba(26, 10, 10, 0.9);
   padding: 0.75rem 0.8rem;
   color: var(--cream-white);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   line-height: 1.55;
+  text-transform: uppercase;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -1781,7 +1798,7 @@ button,
 .ff-node-field-editor__eyebrow,
 .ff-node-field-editor__label {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1790,7 +1807,7 @@ button,
 
 .ff-node-field-editor__title {
   margin: 0.5rem 0 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 1.1rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1953,7 +1970,7 @@ button,
 .ff-node__edit-button {
   min-height: 2.25rem;
   padding: 0.55rem 0.8rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2080,7 +2097,7 @@ button,
 
 .ff-canvas__eyebrow {
   margin: 0 0 0.75rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -2089,7 +2106,7 @@ button,
 
 .ff-canvas__title {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: clamp(1.2rem, 2vw, 2rem);
   line-height: 1.2;
   letter-spacing: 0.08em;
@@ -2126,7 +2143,7 @@ button,
 
 .ff-move-source__eyebrow {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -2135,7 +2152,7 @@ button,
 
 .ff-move-source__title {
   margin: 0.65rem 0 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 1.2rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -2162,7 +2179,7 @@ button,
   background: rgba(36, 16, 10, 0.72);
   color: var(--cream-white);
   cursor: pointer;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   min-width: 7rem;
@@ -2196,7 +2213,7 @@ button,
   border: 1px solid var(--ui-border-dark);
   background: rgba(26, 10, 10, 0.72);
   padding: 0.45rem 0.65rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2230,10 +2247,11 @@ button,
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.66rem;
   letter-spacing: 0.06em;
   line-height: 1.25;
+  text-transform: uppercase;
   padding: 0.55rem 0.8rem 0.6rem;
   text-align: left;
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
@@ -2276,7 +2294,7 @@ button,
     rgba(16, 21, 31, 0.96);
   box-shadow: inset 0 1px 0 rgba(255, 140, 105, 0.18);
   color: var(--cream-white);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   line-height: 1.6;
@@ -2391,7 +2409,7 @@ button,
 
 .ff-move-source__output-eyebrow {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.66rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2400,7 +2418,7 @@ button,
 
 .ff-move-source__output-title {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.88rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2422,9 +2440,10 @@ button,
   overflow: auto;
   padding: 1rem;
   color: var(--cream-white);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.7rem;
   line-height: 1.55;
+  text-transform: uppercase;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -2510,7 +2529,7 @@ button,
 .ff-authorize-view__state-title,
 .ff-authorize-list__title {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.94rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2551,7 +2570,7 @@ button,
 
 .ff-authorize-list__eyebrow {
   margin: 0 0 0.45rem;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2758,7 +2777,7 @@ button,
 
 .ff-authorize-turret-item__title {
   min-width: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.88rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2775,7 +2794,7 @@ button,
 .ff-authorize-turret-item__warning {
   margin-top: 0.55rem;
   color: #ffd38d;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2786,7 +2805,7 @@ button,
   background: rgba(26, 10, 10, 0.72);
   padding: 0.35rem 0.55rem;
   color: var(--text-secondary);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.62rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2828,7 +2847,7 @@ button,
 
 .ff-authorize-view__action--primary {
   border-color: var(--brand-orange);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2888,7 +2907,7 @@ button,
 
 .ff-move-source__empty-title {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 1rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2988,7 +3007,7 @@ body,
 
 .ff-kitchen-sink__eyebrow {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -2997,7 +3016,7 @@ body,
 
 .ff-kitchen-sink__title {
   margin: 0.75rem 0 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: clamp(1.2rem, 2.2vw, 2rem);
   line-height: 1.15;
   letter-spacing: 0.08em;
@@ -3012,7 +3031,7 @@ body,
 
 .ff-kitchen-sink__meta {
   margin: 1rem 0 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -3054,7 +3073,7 @@ body,
 .ff-colophon__section-kicker,
 .ff-colophon__package-count {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -3065,7 +3084,7 @@ body,
 .ff-colophon__section-title,
 .ff-colophon__package-title {
   margin: 0;
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   text-transform: uppercase;
   color: var(--cream-white);
 }
@@ -3099,7 +3118,7 @@ body,
   min-height: 2.75rem;
   padding: 0.75rem 1rem;
   border: 1px solid var(--ui-border-dark);
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -3160,7 +3179,7 @@ body,
   padding: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: linear-gradient(180deg, rgba(255, 71, 0, 0.06), rgba(255, 255, 255, 0.02));
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cream-white);
@@ -3217,7 +3236,8 @@ body,
 
 .ff-colophon__package-name,
 .ff-colophon__package-version {
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
+  text-transform: uppercase;
 }
 
 .ff-colophon__package-name {
@@ -3490,8 +3510,8 @@ body,
 }
 
 .ff-node__title {
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
-  font-size: 0.75rem;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
+  font-size: 0.95rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -3552,7 +3572,7 @@ body,
 }
 
 .ff-node__socket-label {
-  font-family: "Disket Mono", "Fira Code", "SFMono-Regular", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", "SFMono-Regular", monospace;
   font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3783,7 +3803,7 @@ body,
 
 .ff-alpha-banner__text strong {
   color: var(--brand-orange);
-  font-family: "Disket Mono", "Fira Code", monospace;
+  font-family: "Confinium Mono Web", "Fira Code", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
