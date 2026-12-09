@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cycle 8 Composition Gallery · Frontier Flow</title>
+  <link rel="stylesheet" href="compositions.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="identity"><img src="../../public/LogoSquare@2x.png" width="40" height="40" alt=""><div><span class="eyebrow">Design preview</span><strong>Frontier Flow</strong></div></div>
+    <div class="target"><span aria-hidden="true"></span> Stillness · Testnet concept</div>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="eyebrow">Cycle 8 / World Contracts v1</p>
+      <h1>Inventory &amp; Fuel</h1>
+      <p>Three compositions for working with existing entities. These are static mockups: they do not connect a wallet, query Stillness, or submit transactions.</p>
+      <nav aria-label="Compositions">
+        <a href="#move-cargo"><span>01</span> Move cargo</a>
+        <a href="#barter"><span>02</span> Barter</a>
+        <a href="#refuel"><span>03</span> Refuel &amp; recover</a>
+      </nav>
+    </div>
+
+    <section class="composition" id="move-cargo" aria-labelledby="cargo-heading">
+      <header class="composition-heading">
+        <div><p class="eyebrow">01 / Inventory</p><h2 id="cargo-heading">Move cargo</h2><p>Move 20 plates from your docked ship into the outpost’s supplies.</p></div>
+        <span class="tag">2 canvas blocks</span>
+      </header>
+      <div class="workspace">
+        <div class="canvas">
+          <div class="canvas-bar"><span>Visual designer</span><span>01 / Transfer</span></div>
+          <div class="lane">
+            <p class="lane-label">Transaction / Docked ship → Outpost</p>
+            <ol class="flow">
+              <li class="node inventory"><h3>Withdraw cargo</h3><dl><dt>Source</dt><dd>Ship · Cargo hold</dd><dt>Item</dt><dd>20 × Standard plate</dd></dl></li>
+              <li class="wire" aria-hidden="true"><span>Item</span></li>
+              <li class="node inventory"><h3>Deposit cargo</h3><dl><dt>Destination</dt><dd>Outpost · Supplies</dd><dt>Input</dt><dd>Withdrawn cargo</dd></dl></li>
+            </ol>
+          </div>
+        </div>
+        <aside class="review" aria-label="Cargo transaction review">
+          <p class="eyebrow">Transaction review</p><h3>Move 20 plates</h3>
+          <dl class="changes"><div><dt>Ship · Cargo hold</dt><dd class="debit">−20 plates</dd></div><div><dt>Outpost · Supplies</dt><dd class="credit">+20 plates</dd></div></dl>
+          <h4>Requires</h4><p>Owner access for withdrawal, game-recorded docking, powered inventories, and room in Supplies.</p>
+          <p class="note">Both changes happen together, or neither does.</p><button disabled>Run transaction</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="composition" id="barter" aria-labelledby="barter-heading">
+      <header class="composition-heading">
+        <div><p class="eyebrow">02 / Public action</p><h2 id="barter-heading">Offer and use a barter</h2><p>The station owner sets the terms. A visiting pilot runs the exchange.</p></div>
+        <span class="tag">1 owner block · 3 pilot blocks</span>
+      </header>
+      <div class="workspace">
+        <div class="canvas">
+          <div class="canvas-bar"><span>Visual designer</span><span>02 / Exchange</span></div>
+          <div class="lane">
+            <p class="lane-label">Station owner / Apply action</p>
+            <div class="node action rule-node"><h3>Configure action · Fuel-for-lens</h3><dl><dt>Entity</dt><dd>Trading post</dd><dt>Access</dt><dd>Public</dd></dl><ol class="rules"><li>Accept exactly 1 × Standard fuel item</li><li>Release exactly 1 × Standard lens</li></ol></div>
+          </div>
+          <div class="lane">
+            <p class="lane-label">Visiting pilot / Run transaction</p>
+            <ol class="flow">
+              <li class="node inventory"><h3>Withdraw fuel</h3><dl><dt>Source</dt><dd>My ship</dd><dt>Amount</dt><dd>1 × Standard fuel item</dd></dl></li>
+              <li class="wire" aria-hidden="true"><span>Fuel</span></li>
+              <li class="node action"><h3>Use fuel-for-lens</h3><dl><dt>Entity</dt><dd>Trading post</dd><dt>Result</dt><dd>1 × Standard lens</dd></dl></li>
+              <li class="wire" aria-hidden="true"><span>Lens</span></li>
+              <li class="node inventory"><h3>Deposit lens</h3><dl><dt>Destination</dt><dd>My ship</dd><dt>Inventory</dt><dd>Cargo hold</dd></dl></li>
+            </ol>
+          </div>
+        </div>
+        <aside class="review" aria-label="Barter action and transaction review">
+          <p class="eyebrow">Owner review</p><h3>Expose a public offer</h3><p>Registers the ordered requirements on the trading post. It does not move cargo.</p><button disabled>Apply action</button>
+          <hr>
+          <p class="eyebrow">Pilot review</p><h3>Exchange at trading post</h3>
+          <dl class="changes"><div><dt>Give</dt><dd class="debit">−1 fuel item</dd></div><div><dt>Receive</dt><dd class="credit">+1 lens</dd></div></dl>
+          <p class="note">Requires game-recorded docking and the exact item variants. No station-owner access is granted to the pilot.</p><button disabled>Run transaction</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="composition" id="refuel" aria-labelledby="fuel-heading">
+      <header class="composition-heading">
+        <div><p class="eyebrow">03 / Inventory + Fuel</p><h2 id="fuel-heading">Refuel &amp; recover</h2><p>Load fuel from a powered supply ship, then decide whether to restart the tripped outpost grid.</p></div>
+        <span class="tag">1 read · 2 refuel blocks · 1 restart block</span>
+      </header>
+      <div class="workspace">
+        <div class="canvas">
+          <div class="canvas-bar"><span>Visual designer</span><span>03 / Recovery</span></div>
+          <div class="lane">
+            <p class="lane-label">Read / No signature</p>
+            <div class="node read compact-node"><h3>Inspect power grid</h3><dl><dt>Entity</dt><dd>Outpost</dd><dt>Result</dt><dd>Grid tripped · Main bay empty</dd></dl></div>
+          </div>
+          <div class="lane">
+            <p class="lane-label">Transaction A / Refuel</p>
+            <ol class="flow">
+              <li class="node inventory"><h3>Withdraw fuel</h3><dl><dt>Source</dt><dd>Docked supply ship</dd><dt>Amount</dt><dd>20 kg of selected fuel</dd></dl></li>
+              <li class="wire" aria-hidden="true"><span>Fuel</span></li>
+              <li class="node fuel"><h3>Load fuel bay</h3><dl><dt>Destination</dt><dd>Outpost · Main bay</dd><dt>Input</dt><dd>Withdrawn fuel item</dd></dl></li>
+            </ol>
+          </div>
+          <div class="lane">
+            <p class="lane-label">Transaction B / After refuel confirmation</p>
+            <div class="node fuel compact-node"><h3>Power on grid</h3><dl><dt>Entity</dt><dd>Outpost</dd><dt>Afterwards</dt><dd>Recheck module power</dd></dl></div>
+          </div>
+        </div>
+        <aside class="review" aria-label="Refuel and restart review">
+          <p class="eyebrow">Transaction A / Refuel</p><h3>Load 20 kg into Main bay</h3>
+          <dl class="changes"><div><dt>Supply ship</dt><dd class="debit">−20 kg</dd></div><div><dt>Outpost · Main bay</dt><dd class="credit">+20 kg loaded</dd></div></dl>
+          <p class="warning"><strong>Sponsor required.</strong> The bay owner’s access is not enough to refuel. This action is unavailable until sponsorship is verified.</p><button disabled>Refuel</button>
+          <hr>
+          <p class="eyebrow">Transaction B / Restart</p><p class="note">Refuelling does not clear a trip. Restart separately if the entity exposes the operation and you have access.</p><button disabled>Power on</button>
+        </aside>
+      </div>
+    </section>
+    <footer><span>Frontier Flow / Cycle 8 · Static design preview</span><a href="README.md">Read composition notes</a></footer>
+  </main>
+</body>
+</html>
