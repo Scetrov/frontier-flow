@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. Releases are managed by [release-please](https://github.com/googleapis/release-please) from Conventional Commit messages.
 
+## [0.14.0](https://github.com/Scetrov/frontier-flow/compare/v0.13.6...v0.14.0) (2026-12-09)
+
+
+### Features
+
+* **ui:** switch Disket Mono typography to Confinium Mono ([#178](https://github.com/Scetrov/frontier-flow/issues/178)) ([6c0d6cc](https://github.com/Scetrov/frontier-flow/commit/6c0d6ccd94038626d623f65cc4c608fe2846c621))
+
 ## [0.13.6](https://github.com/Scetrov/frontier-flow/compare/v0.13.5...v0.13.6) (2026-12-07)
 
 
