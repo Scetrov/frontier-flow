@@ -30,8 +30,7 @@ function emitListBinding(
   return [{ code: `let ${outputBinding}: vector<u64> = ${vectorLiteral};`, nodeId: node.id, indent: 2 }];
 }
 
-function requiresConfiguredValues(node: Parameters<NodeCodeGenerator["validate"]>[0], graph: Parameters<NodeCodeGenerator["validate"]>[1]): boolean {
-  void graph;
+function requiresConfiguredValues(node: Parameters<NodeCodeGenerator["validate"]>[0]): boolean {
   return (node.outputs.list ?? []).length > 0;
 }
 
@@ -42,8 +41,8 @@ function createConfiguredListGenerator(
 ): NodeCodeGenerator {
   return {
     nodeType,
-    validate(node, graph) {
-      if (!requiresConfiguredValues(node, graph)) {
+    validate(node) {
+      if (!requiresConfiguredValues(node)) {
         return okValidationResult();
       }
 
