@@ -34,8 +34,7 @@ export function createWalrusGraphClient(config: Partial<WalrusGraphConfig> = {})
     createPublishFlow(yamlContent: string): WriteBlobFlow {
       return client.walrus.writeBlobFlow({ blob: new TextEncoder().encode(yamlContent) });
     },
-    async readGraphYaml(blobId: string, signal?: AbortSignal): Promise<string> {
-      void signal;
+    async readGraphYaml(blobId: string): Promise<string> {
       const blob = await client.walrus.getBlob({ blobId });
       return blob.asFile().text();
     },

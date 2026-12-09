@@ -242,7 +242,8 @@ export function useGraphTransfer(options: UseGraphTransferOptions) {
     isOpen: false, status: "idle", mode: null, message: null, result: null,
   });
   const abortControllerRef = useRef<AbortController | null>(null);
-  const client = useMemo(() => (options.createClient ?? createWalrusGraphClient)(), [options.createClient]);
+  const { createClient } = options;
+  const client = useMemo(() => (createClient ?? createWalrusGraphClient)(), [createClient]);
   const downloadFileFn = options.downloadFile ?? downloadGraphYamlFile;
 
   const createLiveContractSnapshot = useCallback((): NamedFlowContract => ({
