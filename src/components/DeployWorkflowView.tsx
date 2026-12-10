@@ -3,16 +3,21 @@ import { useCallback, useEffect, useState } from "react";
 import { useFrontierWalletSession } from "../wallet/hooks";
 
 import type { DeploymentState } from "../compiler/types";
+import type { FlowEdge, FlowNode } from "../types/nodes";
 import type { StoredDeploymentState } from "../types/authorization";
+import { isV1Graph } from "../data/v1NodeDefinitions";
 import { buildOnboardingLink } from "../utils/onboardingLink";
 import { getDeploymentTarget } from "../data/deploymentTargets";
 import { getPackageReferenceBundle, verifyPublishedWorldPackageExists } from "../data/packageReferences";
 import { useTargetBalance } from "../hooks/useTargetBalance";
 import { ConservativeDeployIcon } from "./HeaderActionIcons";
+import { V1FlowStudioPanel } from "./V1FlowStudioPanel";
 
 const MIST_PER_SUI = 1_000_000_000;
 
 interface DeployWorkflowViewProps {
+  readonly activeEdges?: readonly FlowEdge[];
+  readonly activeNodes?: readonly FlowNode[];
   readonly deployment: DeploymentState;
   /** Validated snapshot of the current deployment, when one has succeeded. */
   readonly deploymentState?: StoredDeploymentState | null;
@@ -385,16 +390,35 @@ function DeployWorkflowHeader({ deployment }: DeployWorkflowViewProps) {
   );
 }
 
-function DeployWorkflowView({ deployment, deploymentState = null }: DeployWorkflowViewProps) {
+function DeployWorkflowView({ activeEdges = [], activeNodes, deployment, deploymentState = null }: DeployWorkflowViewProps) {
+  const session = useFrontierWalletSession();
+  const showV1Studio = activeNodes !== undefined && isV1Graph(activeNodes);
+  const v1WalletSession = {
+    account: session.account === null
+      ? null
+      : {
+          address: session.account.address,
+          chains: Array.isArray(session.account.chains) ? session.account.chains : [],
+        },
+    isConnected: session.isConnected,
+    kit: session.kit,
+  };
+
   return (
     <section aria-label="Deploy workflow" className="flex flex-1 min-h-0 overflow-auto border-y border-[var(--ui-border-dark)]">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-        <DeployWorkflowHeader deployment={deployment} />
+        {showV1Studio ? (
+          <V1FlowStudioPanel edges={activeEdges} nodes={activeNodes} walletSession={v1WalletSession} />
+        ) : (
+          <>
+            <DeployWorkflowHeader deployment={deployment} />
 
-        <div className="grid gap-6">
-          <BlockingChecklist deployment={deployment} />
-          <DeploymentStatusSummary deployment={deployment} deploymentState={deploymentState} />
-        </div>
+            <div className="grid gap-6">
+              <BlockingChecklist deployment={deployment} />
+              <DeploymentStatusSummary deployment={deployment} deploymentState={deploymentState} />
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

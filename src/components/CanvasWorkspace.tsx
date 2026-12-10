@@ -1780,6 +1780,20 @@ function FlowEditorView(props: FlowEditorViewProps) {
   return (
     <NodeFieldEditingContext.Provider value={props.compilationHandleNodeFieldsChange}>
       <div className="ff-canvas" data-testid="canvas-workspace" onContextMenu={props.handlePaneContextMenu}>
+        {props.activeContract.legacyReadOnly === true ? (
+          <div
+            aria-label="Legacy turret flow read-only notice"
+            className="pointer-events-auto absolute top-3 left-1/2 z-20 -translate-x-1/2 border border-[var(--brand-orange)] bg-[rgba(26,10,10,0.94)] px-4 py-2 text-xs text-[var(--cream-white)]"
+            role="status"
+          >
+            <span className="font-heading uppercase tracking-[0.14em] text-[var(--brand-orange)]">
+              Legacy v0 Turret (Read-Only)
+            </span>
+            <span className="ml-2 text-[var(--text-secondary)]">
+              Inspection and YAML/Walrus export remain available. Switch to a Cycle 8 v1 starter template to author new player flows.
+            </span>
+          </div>
+        ) : null}
         <ContractDrawerOverlay initialMode={props.initialMode} isContractPanelOpen={props.isContractPanelOpen} isDesktop={props.isDesktop} setIsContractPanelOpen={props.setIsContractPanelOpen} />
         <FlowEditorContractDrawer
           activeContract={props.activeContract}
@@ -2011,6 +2025,7 @@ function hydrateContract(contract: NamedFlowContract) {
       description: contract.description,
       id: contract.id,
       isSeeded: contract.isSeeded,
+      legacyReadOnly: contract.legacyReadOnly,
       updatedAt: contract.updatedAt,
       walrusProvenance: contract.walrusProvenance,
     }),
@@ -2029,6 +2044,7 @@ function hydrateLibraryContracts(library: ContractLibrary): HydratedContractLibr
       description: contract.description,
       updatedAt: contract.updatedAt,
       isSeeded: contract.isSeeded,
+      legacyReadOnly: contract.legacyReadOnly,
       walrusProvenance: contract.walrusProvenance,
     });
   });

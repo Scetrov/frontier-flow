@@ -18,6 +18,7 @@ export interface NamedFlowContract {
   readonly edges: FlowEdge[];
   readonly updatedAt: string;
   readonly isSeeded?: boolean;
+  readonly legacyReadOnly?: boolean;
   readonly walrusProvenance?: PublishedGraphProvenance;
 }
 
@@ -32,6 +33,7 @@ interface CreateNamedFlowContractOptions {
   readonly description?: string;
   readonly updatedAt?: string;
   readonly isSeeded?: boolean;
+  readonly legacyReadOnly?: boolean;
   readonly walrusProvenance?: PublishedGraphProvenance;
 }
 
@@ -85,6 +87,7 @@ export function createNamedFlowContract(
     edges: [...edges],
     updatedAt: options.updatedAt ?? new Date().toISOString(),
     isSeeded: options.isSeeded,
+    ...(options.legacyReadOnly === true ? { legacyReadOnly: true } : {}),
     walrusProvenance: options.walrusProvenance,
   };
 }
@@ -103,6 +106,7 @@ export function updateNamedFlowContract(
     description: contract.description,
     updatedAt: options.preserveUpdatedAt === true ? contract.updatedAt : undefined,
     isSeeded: contract.isSeeded,
+    legacyReadOnly: contract.legacyReadOnly,
     walrusProvenance: options.walrusProvenance ?? contract.walrusProvenance,
   });
 }
@@ -137,6 +141,7 @@ export function mergeImportedContract(request: MergeImportedContractRequest): Me
         id: request.importedContract.id,
         description: request.importedContract.description,
         updatedAt: request.importedContract.updatedAt,
+        legacyReadOnly: request.importedContract.legacyReadOnly,
         walrusProvenance: request.importedContract.walrusProvenance,
       });
 
@@ -257,6 +262,7 @@ function parseNamedFlowContract(rawContract: unknown): NamedFlowContract | undef
     edges: rawContract.edges as FlowEdge[],
     updatedAt: typeof rawContract.updatedAt === "string" ? rawContract.updatedAt : new Date(0).toISOString(),
     isSeeded: rawContract.isSeeded === true,
+    ...(rawContract.legacyReadOnly === true ? { legacyReadOnly: true } : {}),
     walrusProvenance: parsePublishedGraphProvenance(rawContract.walrusProvenance),
   };
 }

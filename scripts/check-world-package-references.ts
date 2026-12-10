@@ -23,6 +23,12 @@ import {
 } from "../src/data/maintainedWorldPackageReferences";
 import { parsePublishedManifestStrict } from "../src/data/publishedManifestParser";
 import { createSnapshotValidationResult, parseBundledDependencySnapshot } from "../src/deployment/dependencySnapshotValidation";
+import {
+  V1_ALL_PACKAGE_NAMES,
+  V1_WORLD_CONTRACTS_VERSION,
+  V1_WORLD_MANIFESTS,
+  validateV1WorldManifest,
+} from "../src/data/v1WorldManifests";
 
 // ---- Configuration ----
 
@@ -609,9 +615,83 @@ export async function runValidation(input: ValidationInput = {}): Promise<Valida
   };
 }
 
+/**
+ * Validates checked-in Cycle 8 world-contracts v1 manifests and the 10-package
+ * source snapshot (`public/v1-world-contracts/<version>.json`) atomically.
+ */
+export async function runV1ManifestValidation(repoRootInput?: string): Promise<ValidationOutput> {
+  const repoRoot = repoRootInput ?? resolvePath(import.meta.dirname ?? ".", "..");
+  const results: CheckResult[] = [];
+  const targetSummaries: TargetSummary[] = [];
+
+  for (const manifest of Object.values(V1_WORLD_MANIFESTS)) {
+    const validation = validateV1WorldManifest(manifest);
+    const passed = validation.valid;
+    results.push({
+      passed,
+      targetId: manifest.targetId,
+      layer: "v1-manifest",
+      message: passed
+        ? `v1 manifest valid (${manifest.deployed ? "deployed" : "placeholder-gated"}, hasEveCurrency=${String(manifest.hasEveCurrency)})`
+        : `v1 manifest errors: ${validation.errors.join("; ")}`,
+    });
+    targetSummaries.push({
+      targetId: manifest.targetId,
+      passed,
+      resolvedUpstreamRevision: passed ? manifest.sourceVersionTag : undefined,
+    });
+  }
+
+  const snapshotPath = resolvePath(repoRoot, "public", "v1-world-contracts", `${V1_WORLD_CONTRACTS_VERSION}.json`);
+  try {
+    const raw = await readFile(snapshotPath, "utf-8");
+    const parsed = JSON.parse(raw) as {
+      version?: string;
+      packages?: Record<string, Record<string, string>>;
+    };
+    const missingPkgs = V1_ALL_PACKAGE_NAMES.filter(
+      (pkg) => parsed.packages?.[pkg] === undefined || Object.keys(parsed.packages[pkg]).length === 0,
+    );
+    const hasForbiddenFiles = Object.values(parsed.packages ?? {}).some((files) =>
+      Object.keys(files).some((name) => name === "Published.toml" || name.startsWith("tests/")),
+    );
+    const snapshotPassed = parsed.version === V1_WORLD_CONTRACTS_VERSION && missingPkgs.length === 0 && !hasForbiddenFiles;
+    results.push({
+      passed: snapshotPassed,
+      targetId: "v1-snapshot",
+      layer: "v1-source-snapshot",
+      message: snapshotPassed
+        ? `Bundled ${V1_WORLD_CONTRACTS_VERSION} snapshot contains all ${String(V1_ALL_PACKAGE_NAMES.length)} sibling packages cleanly`
+        : `Invalid v1 snapshot (version=${String(parsed.version)}, missing=[${missingPkgs.join(",")}], forbiddenFiles=${String(hasForbiddenFiles)})`,
+    });
+  } catch (error) {
+    results.push({
+      passed: false,
+      targetId: "v1-snapshot",
+      layer: "v1-source-snapshot",
+      message: `Failed to read ${snapshotPath}: ${error instanceof Error ? error.message : String(error)}`,
+    });
+  }
+
+  return {
+    results,
+    allPassed: results.every((r) => r.passed),
+    targetSummaries,
+  };
+}
+
 // ---- CLI entry point ----
 
 async function main(): Promise<void> {
+  if (process.argv.includes("--v1")) {
+    console.log("World Contracts v1 Manifest & Snapshot Integrity Check\n");
+    const v1Output = await runV1ManifestValidation();
+    for (const result of v1Output.results) {
+      console.log(`  ${result.passed ? "✓" : "✗"} [${result.targetId}:${result.layer}] ${result.message}`);
+    }
+    process.exit(v1Output.allPassed ? 0 : 1);
+  }
+
   console.log("World Package Reference Integrity Check\n");
   console.log("=".repeat(50));
 

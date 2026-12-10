@@ -202,7 +202,7 @@ function DeployNavIcon() {
   );
 }
 
-function AuthorizeNavIcon() {
+export function AuthorizeNavIcon() {
   return (
     <svg fill="none" height="14" viewBox="0 0 18 14" width="18" xmlns="http://www.w3.org/2000/svg">
       <path d="M9 1.4L14.5 3.5V6.8C14.5 10 12.15 12.3 9 12.9C5.85 12.3 3.5 10 3.5 6.8V3.5L9 1.4Z" stroke="currentColor" strokeWidth="1.4" />
@@ -212,7 +212,7 @@ function AuthorizeNavIcon() {
   );
 }
 
-function SimulateNavIcon() {
+export function SimulateNavIcon() {
   return (
     <svg fill="none" height="14" viewBox="0 0 18 14" width="18" xmlns="http://www.w3.org/2000/svg">
       <circle cx="9" cy="7" fill="currentColor" r="1.1" />
@@ -227,8 +227,6 @@ function buildViewNavigationItems(input: {
   readonly activeView: PrimaryView;
   readonly canAccessDeploy: boolean;
   readonly canAccessMove: boolean;
-  readonly canAuthorize: boolean;
-  readonly canSimulate: boolean;
   readonly isCompiling: boolean;
   readonly onViewChange: (view: PrimaryView) => void;
 }): readonly ViewNavigationItem[] {
@@ -262,22 +260,6 @@ function buildViewNavigationItems(input: {
       onClick: () => { input.onViewChange("deploy"); },
       tooltip: !input.canAccessDeploy ? deployTooltip : undefined,
     },
-    {
-      active: input.activeView === "authorize",
-      disabled: !input.canAuthorize,
-      icon: <AuthorizeNavIcon />,
-      label: "Authorize",
-      onClick: () => { input.onViewChange("authorize"); },
-      tooltip: !input.canAuthorize ? "Connect a wallet first" : undefined,
-    },
-    {
-      active: input.activeView === "simulate",
-      disabled: !input.canSimulate,
-      icon: <SimulateNavIcon />,
-      label: "Simulate",
-      onClick: () => { input.onViewChange("simulate"); },
-      tooltip: !input.canSimulate ? "Deploy a contract or add a shared logic package first" : undefined,
-    },
   ];
 }
 
@@ -285,16 +267,12 @@ function ViewNavigation({
   activeView,
   canAccessDeploy,
   canAccessMove,
-  canAuthorize,
-  canSimulate,
   isCompiling,
   onViewChange,
 }: {
   readonly activeView: PrimaryView;
   readonly canAccessDeploy: boolean;
   readonly canAccessMove: boolean;
-  readonly canAuthorize: boolean;
-  readonly canSimulate: boolean;
   readonly isCompiling: boolean;
   readonly onViewChange: (view: PrimaryView) => void;
 }) {
@@ -302,8 +280,6 @@ function ViewNavigation({
     activeView,
     canAccessDeploy,
     canAccessMove,
-    canAuthorize,
-    canSimulate,
     isCompiling,
     onViewChange,
   });
@@ -362,8 +338,6 @@ function Header({
     lastFailureKind: null,
   },
   hasGitHubAuth = false,
-  hasAuthorizeAccess = false,
-  hasSimulateAccess,
   isCompiling = false,
   onDetectedDeploymentTarget,
   onGitHubSignIn,
@@ -398,8 +372,6 @@ function Header({
             activeView={activeView}
             canAccessDeploy={canAccessDeploy}
             canAccessMove={canAccessMove}
-            canAuthorize={hasAuthorizeAccess}
-            canSimulate={hasSimulateAccess === true}
             isCompiling={isCompiling}
             onViewChange={onViewChange}
           />

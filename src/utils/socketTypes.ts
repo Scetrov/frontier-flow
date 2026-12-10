@@ -15,12 +15,25 @@ export const socketCompatibility: Readonly<Record<SocketType, readonly SocketTyp
   rider: ["rider", "any"],
   tribe: ["tribe", "any"],
   standing: ["standing", "number", "any"],
-  wallet: ["wallet", "any"],
+  wallet: ["wallet", "address", "any"],
   priority: ["priority", "any"],
   target: ["target", "rider", "any"],
   boolean: ["boolean", "any"],
-  number: ["number", "standing", "any"],
+  number: ["number", "standing", "typeId", "variantId", "coinAmount", "durationMs", "componentId", "any"],
   string: ["string", "any"],
+  typeId: ["typeId", "number", "any"],
+  variantId: ["variantId", "number", "any"],
+  coinAmount: ["coinAmount", "number", "any"],
+  durationMs: ["durationMs", "number", "any"],
+  componentId: ["componentId", "number", "any"],
+  entity: ["entity", "any"],
+  address: ["address", "wallet", "any"],
+  manifest: ["manifest", "any"],
+  vault: ["vault", "entity", "any"],
+  killmail: ["killmail", "entity", "any"],
+  requirement: ["requirement", "any"],
+  tribeList: ["tribeList", "any"],
+  itemBundle: ["itemBundle", "any"],
   any: [
     "rider",
     "tribe",
@@ -31,6 +44,19 @@ export const socketCompatibility: Readonly<Record<SocketType, readonly SocketTyp
     "boolean",
     "number",
     "string",
+    "typeId",
+    "variantId",
+    "coinAmount",
+    "durationMs",
+    "componentId",
+    "entity",
+    "address",
+    "manifest",
+    "vault",
+    "killmail",
+    "requirement",
+    "tribeList",
+    "itemBundle",
     "any",
   ],
 };
@@ -45,6 +71,19 @@ const socketColorByType: Readonly<Record<SocketType, string>> = {
   boolean: "var(--socket-signal)",
   number: "var(--socket-value)",
   string: "var(--socket-value)",
+  typeId: "var(--socket-value)",
+  variantId: "var(--socket-value)",
+  coinAmount: "var(--socket-value)",
+  durationMs: "var(--socket-value)",
+  componentId: "var(--socket-value)",
+  entity: "var(--socket-entity)",
+  address: "var(--socket-entity)",
+  manifest: "var(--socket-entity)",
+  vault: "var(--socket-entity)",
+  killmail: "var(--socket-entity)",
+  requirement: "var(--socket-vector)",
+  tribeList: "var(--socket-vector)",
+  itemBundle: "var(--socket-vector)",
   any: "var(--socket-any)",
 };
 
@@ -111,7 +150,7 @@ export function getEdgeStrokeWidth(
   sourceHandleId: string | null,
 ): number {
   const socket = getSocketDefinition(sourceNode, sourceHandleId);
-  return socket?.type === "priority" ? 3 : 2;
+  return socket?.type === "priority" || socket?.type === "requirement" ? 3 : 2;
 }
 
 /**

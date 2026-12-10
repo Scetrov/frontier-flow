@@ -3,6 +3,7 @@ import { fileURLToPath, URL } from "node:url";
 
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
+import { worldSdkBrowserStubPlugin } from "./src/build/worldSdkBrowserStubPlugin";
 
 const appVersion = process.env.npm_package_version ?? "0.0.0";
 const basePath = process.env.VITE_BASE_PATH ?? "/";
@@ -25,7 +26,7 @@ const projectPackages = {
 
 export default defineConfig({
   base: basePath,
-  plugins: [react()],
+  plugins: [worldSdkBrowserStubPlugin(), react()],
   server: {
     port: appPort,
   },
@@ -69,7 +70,11 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    exclude: ["@zktx.io/sui-move-builder", "@zktx.io/sui-move-builder/lite"],
+    exclude: [
+      "@zktx.io/sui-move-builder",
+      "@zktx.io/sui-move-builder/lite",
+      "@evefrontier/world-sdk",
+    ],
   },
   define: {
     __APP_VERSION__: JSON.stringify(appVersion),

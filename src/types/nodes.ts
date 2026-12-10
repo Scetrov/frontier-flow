@@ -13,6 +13,19 @@ export type SocketType =
   | "boolean"
   | "number"
   | "string"
+  | "typeId"
+  | "variantId"
+  | "coinAmount"
+  | "durationMs"
+  | "componentId"
+  | "entity"
+  | "address"
+  | "manifest"
+  | "vault"
+  | "killmail"
+  | "requirement"
+  | "tribeList"
+  | "itemBundle"
   | "any";
 
 /**
@@ -33,6 +46,8 @@ export type NodeCategory =
   | "static-data"
   | "data-extractor"
   | "logic-gate"
+  | "requirement"
+  | "sink"
   | "action";
 
 /**

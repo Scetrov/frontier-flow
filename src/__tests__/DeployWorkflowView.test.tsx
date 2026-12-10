@@ -5,6 +5,7 @@ import DeployWorkflowView from "../components/DeployWorkflowView";
 import type { DeploymentState } from "../compiler/types";
 import { getLocalDeploymentTargetLabel } from "../data/localEnvironment";
 import { getPackageReferenceBundle } from "../data/packageReferences";
+import { getV1ExampleFlow } from "../data/v1ExampleFlows";
 
 type TargetBalanceQuery = ReturnType<typeof import("../hooks/useTargetBalance").useTargetBalance>;
 
@@ -248,5 +249,21 @@ describe("DeployWorkflowView onboarding link", () => {
     render(<DeployWorkflowView deployment={createDeploymentState()} deploymentState={snapshot} />);
 
     expect(screen.queryByRole("button", { name: "Share this contract" })).toBeNull();
+  });
+
+  it("mounts the Cycle 8 v1 studio panel when the active contract uses v1 player flow nodes", () => {
+    const vending = getV1ExampleFlow("vending-buyback");
+    if (vending === undefined) throw new Error("Missing vending-buyback template");
+
+    render(
+      <DeployWorkflowView
+        activeEdges={vending.edges}
+        activeNodes={vending.nodes}
+        deployment={createDeploymentState()}
+      />,
+    );
+
+    expect(screen.getByRole("region", { name: "Cycle 8 v1 Player Flows" })).toBeVisible();
+    expect(screen.getByRole("button", { name: /Download Standalone Terminal/i })).toBeVisible();
   });
 });

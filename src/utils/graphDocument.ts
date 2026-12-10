@@ -4,6 +4,7 @@ import {
   type PublishedGraphProvenance,
 } from "./contractStorage";
 import { hydrateFlowNode } from "../data/node-definitions";
+import { isLegacyTurretGraph } from "../data/v1NodeDefinitions";
 import { parseGraphYaml } from "./graphYaml";
 import type { FlowEdge, FlowNode, NodeFieldMap } from "../types/nodes";
 
@@ -69,6 +70,8 @@ export interface ParsePortableGraphDocumentRequest {
 export interface ParsePortableGraphDocumentResult {
   readonly document: PortableGraphDocument;
   readonly importedContract: NamedFlowContract;
+  readonly legacyReadOnly?: boolean;
+  readonly legacyNotice?: string;
 }
 
 export class PortableGraphParseError extends Error {
@@ -153,13 +156,20 @@ export function parsePortableGraphDocument(request: ParsePortableGraphDocumentRe
   const edges = document.graph.edges.map(createFlowEdge);
   validateGraphConsistency(nodes, edges, request.sourceLabel);
 
+  const legacyReadOnly = isLegacyTurretGraph(nodes);
+  const legacyNotice = legacyReadOnly
+    ? "Imported legacy v0 turret graph in read-only inspection mode. You can still view or re-export it to YAML/Walrus, but v1 compilation and deployment require Cycle 8 v1 nodes."
+    : undefined;
+
   return {
     document,
     importedContract: createNamedFlowContract(document.contract.name, nodes, edges, {
       description: document.contract.description,
       updatedAt: document.contract.updatedAt,
+      legacyReadOnly,
       walrusProvenance: request.walrusProvenance,
     }),
+    ...(legacyReadOnly ? { legacyReadOnly: true, legacyNotice } : {}),
   };
 }
 

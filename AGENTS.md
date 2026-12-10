@@ -14,3 +14,9 @@ Rules:
 - Treat graph results as navigation hints, not authoritative evidence: verify relevant source files before making changes, especially when the index may be stale.
 - After modifying code, run `graphify update .` when the CLI and local index are available to refresh AST relationships without LLM extraction. Semantic relationships may still need an operator-requested rebuild.
 - Keep all generated `graphify-out/` contents local; never force-add the index to commits.
+
+## World Contracts v0 vs. v1 Views
+
+- **Authorize & Simulate are hidden (v0 world only):** The `Authorize` and `Simulate` workflows (`AuthorizeView`, `TurretSimulationModal`, `useAuthorization`, `useTurretSimulation`, and v0 turret deployment helpers) target the legacy `world-contracts` v0 turret architecture and are **not currently available** in the primary UI navigation (`Header.tsx` / `App.tsx`).
+- **Keep legacy components in place:** Do not delete those legacy v0 components unless explicitly requested; they are intentionally retained in the repository for potential future reuse as the product evolves.
+- **Active authoring & deployment surface:** Primary navigation exposes `Visual`, `Code`, and `Deploy`, backed by Cycle 8 `world-contracts` v1 (`v1.1.26`) player flows and the two-step v1 owner deployment / hybrid external Walrus terminal workflow.

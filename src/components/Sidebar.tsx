@@ -3,6 +3,7 @@ import type { DragEvent as ReactDragEvent } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
 import { authorableNodeDefinitions } from "../data/node-definitions";
+import { V1_NODE_DEFINITIONS } from "../data/v1NodeDefinitions";
 import type { NodeDefinition } from "../types/nodes";
 import { loadUiState, mergeUiState } from "../utils/uiStateStorage";
 import DrawerHandle from "./DrawerHandle";
@@ -13,13 +14,23 @@ interface SidebarProps {
   readonly onRegisterSidebarVisibility?: (setSidebarOpen: (open: boolean) => void) => void;
 }
 
-const categoryOrder = ["event-trigger", "static-data", "data-extractor", "logic-gate", "action"] as const;
+const categoryOrder = [
+  "event-trigger",
+  "static-data",
+  "data-extractor",
+  "logic-gate",
+  "requirement",
+  "sink",
+  "action",
+] as const;
 
 const categoryLabels: Readonly<Record<(typeof categoryOrder)[number], string>> = {
   "event-trigger": "Event Trigger",
   "static-data": "Static Data",
   "data-extractor": "Data Extractor",
   "logic-gate": "Logic",
+  requirement: "Requirement",
+  sink: "Entity Action / Policy",
   action: "Action",
 };
 
@@ -83,7 +94,15 @@ function SidebarOverlay({ isDesktop, isOpen, onClose }: { readonly isDesktop: bo
   );
 }
 
-function SidebarHeader() {
+type PaletteMode = "v1" | "legacy";
+
+function SidebarHeader({
+  paletteMode,
+  onPaletteModeChange,
+}: {
+  readonly paletteMode?: PaletteMode;
+  readonly onPaletteModeChange?: (mode: PaletteMode) => void;
+}) {
   return (
     <div className="shrink-0 border-b border-[var(--ui-border-dark)] px-4 py-4 sm:px-5">
       <p className="font-heading text-[0.68rem] uppercase tracking-[0.3em] text-[var(--brand-orange)]">
@@ -95,6 +114,36 @@ function SidebarHeader() {
       <p className="mt-2 text-sm text-[var(--text-secondary)]">
         Drag nodes from the toolbox to start creating a flow.
       </p>
+      {paletteMode !== undefined && onPaletteModeChange !== undefined ? (
+        <div className="mt-3 grid grid-cols-2 border border-[var(--ui-border-dark)]" role="tablist" aria-label="Node palette version">
+          <button
+            aria-selected={paletteMode === "v1"}
+            className={`px-2 py-1.5 text-[0.68rem] font-heading uppercase tracking-[0.14em] ${
+              paletteMode === "v1"
+                ? "bg-[var(--brand-orange)] text-[var(--text-dark)]"
+                : "bg-[var(--bg-primary)] text-[var(--text-secondary)]"
+            }`}
+            onClick={() => { onPaletteModeChange("v1"); }}
+            role="tab"
+            type="button"
+          >
+            Cycle 8 v1
+          </button>
+          <button
+            aria-selected={paletteMode === "legacy"}
+            className={`border-l border-[var(--ui-border-dark)] px-2 py-1.5 text-[0.68rem] font-heading uppercase tracking-[0.14em] ${
+              paletteMode === "legacy"
+                ? "bg-[var(--brand-orange)] text-[var(--text-dark)]"
+                : "bg-[var(--bg-primary)] text-[var(--text-secondary)]"
+            }`}
+            onClick={() => { onPaletteModeChange("legacy"); }}
+            role="tab"
+            type="button"
+          >
+            Legacy v0
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -168,15 +217,19 @@ function SidebarDrawer({
   groupedDefinitions,
   isOpen,
   onDragStart,
+  onPaletteModeChange,
   onToggleCategory,
   onToggleOpen,
+  paletteMode,
 }: {
   readonly collapsedCategories: ReadonlySet<string>;
   readonly groupedDefinitions: readonly DefinitionGroup[];
   readonly isOpen: boolean;
   readonly onDragStart: (event: ReactDragEvent<HTMLButtonElement>, definition: NodeDefinition) => void;
+  readonly onPaletteModeChange?: (mode: PaletteMode) => void;
   readonly onToggleCategory: (category: string) => void;
   readonly onToggleOpen: () => void;
+  readonly paletteMode?: PaletteMode;
 }) {
   const drawerTransform = isOpen ? "translateX(0)" : `translateX(calc(100% - ${drawerHandleWidth}))`;
 
@@ -203,7 +256,7 @@ function SidebarDrawer({
           id="node-toolbox"
           inert={!isOpen}
         >
-          <SidebarHeader />
+          <SidebarHeader onPaletteModeChange={onPaletteModeChange} paletteMode={paletteMode} />
 
           <div className="ff-toolbox__scroll flex-1 overflow-y-auto px-4 py-4 sm:px-5">
             {groupedDefinitions.length === 0 ? (
@@ -234,17 +287,26 @@ function SidebarDrawer({
   );
 }
 
-function Sidebar({ definitions = authorableNodeDefinitions, onRegisterSidebarVisibility }: SidebarProps) {
+function Sidebar({ definitions, onRegisterSidebarVisibility }: SidebarProps) {
   const [isDesktop, setIsDesktop] = useState(getIsDesktop);
+  const [paletteMode, setPaletteMode] = useState<PaletteMode>("v1");
   const [isOpen, setIsOpen] = useState(
     () => loadUiState(typeof window === "undefined" ? undefined : window.localStorage).isSidebarOpen,
   );
-  const groupedDefinitions = createGroupedDefinitions(definitions);
+  const resolvedDefinitions = definitions ?? (paletteMode === "v1" ? V1_NODE_DEFINITIONS : authorableNodeDefinitions);
+  const groupedDefinitions = createGroupedDefinitions(resolvedDefinitions);
 
   // All categories except the first are collapsed on load.
   const [collapsedCategories, setCollapsedCategories] = useState<ReadonlySet<string>>(
     () => new Set(groupedDefinitions.slice(1).map((g) => g.category)),
   );
+
+  const handlePaletteModeChange = (nextMode: PaletteMode) => {
+    setPaletteMode(nextMode);
+    const nextDefs = nextMode === "v1" ? V1_NODE_DEFINITIONS : authorableNodeDefinitions;
+    const nextGroups = createGroupedDefinitions(nextDefs);
+    setCollapsedCategories(new Set(nextGroups.slice(1).map((g) => g.category)));
+  };
 
   const toggleCategory = (category: string) => {
     setCollapsedCategories((prev) => {
@@ -295,10 +357,12 @@ function Sidebar({ definitions = authorableNodeDefinitions, onRegisterSidebarVis
         groupedDefinitions={groupedDefinitions}
         isOpen={isOpen}
         onDragStart={createDragStartHandler}
+        onPaletteModeChange={definitions === undefined ? handlePaletteModeChange : undefined}
         onToggleCategory={toggleCategory}
         onToggleOpen={() => {
           setIsOpen((open) => !open);
         }}
+        paletteMode={definitions === undefined ? paletteMode : undefined}
       />
     </>
   );

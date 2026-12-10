@@ -1,4 +1,5 @@
 import type { NodeFieldMap, NodeFieldValue } from "../types/nodes";
+import { V1_DEFAULT_FIELDS_BY_NODE_TYPE, isV1NodeType } from "./v1NodeDefinitions";
 
 export interface NumericOption {
   readonly value: number;
@@ -128,11 +129,38 @@ export function hasEditableNodeFields(nodeType: string): boolean {
 }
 
 export function getDefaultNodeFields(nodeType: string): NodeFieldMap {
+  if (isV1NodeType(nodeType)) {
+    return V1_DEFAULT_FIELDS_BY_NODE_TYPE[nodeType] ?? {};
+  }
+
   return DEFAULT_FIELDS_BY_NODE_TYPE[nodeType] ?? {};
+}
+
+function isValidNodeFieldValue(value: unknown): value is NodeFieldValue {
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return true;
+  }
+
+  if (Array.isArray(value)) {
+    return value.every((item) => typeof item === "string" || typeof item === "number" || typeof item === "boolean");
+  }
+
+  return false;
 }
 
 export function normalizeNodeFields(nodeType: string, incoming: unknown): NodeFieldMap {
   const fields = asRecord(incoming);
+  if (isV1NodeType(nodeType)) {
+    const defaults = V1_DEFAULT_FIELDS_BY_NODE_TYPE[nodeType] ?? {};
+    const sanitized: Record<string, NodeFieldValue> = { ...defaults };
+    for (const [key, value] of Object.entries(fields)) {
+      if (isValidNodeFieldValue(value)) {
+        sanitized[key] = value;
+      }
+    }
+    return sanitized;
+  }
+
   return NODE_FIELD_NORMALIZERS[nodeType]?.(fields) ?? {};
 }
 

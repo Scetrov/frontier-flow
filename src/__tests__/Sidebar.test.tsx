@@ -273,4 +273,20 @@ describe("Sidebar", () => {
     expect(setData).toHaveBeenCalledWith("application/label", "Entered / Attacked");
     expect(setData).toHaveBeenCalledWith("application/x-offset", expect.stringMatching(/^\d+,\d+$/));
   });
+
+  it("defaults to Cycle 8 v1 typed-socket nodes with a Legacy v0 toggle when definitions are omitted", () => {
+    render(<Sidebar />);
+
+    const v1Tab = screen.getByRole("tab", { name: "Cycle 8 v1" });
+    const legacyTab = screen.getByRole("tab", { name: "Legacy v0" });
+
+    expect(v1Tab).toHaveAttribute("aria-selected", "true");
+    expect(legacyTab).toHaveAttribute("aria-selected", "false");
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toContain("Entity Action / Policy");
+
+    fireEvent.click(legacyTab);
+
+    expect(legacyTab).toHaveAttribute("aria-selected", "true");
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toContain("Event Trigger");
+  });
 });

@@ -1,6 +1,7 @@
 import type { FlowNode, FlowNodeData, NodeDefinition } from "../types/nodes";
 
 import { getDefaultNodeFields, normalizeNodeFields } from "./nodeFieldCatalog";
+import { V1_NODE_DEFINITIONS } from "./v1NodeDefinitions";
 
 export const nodeDefinitions: readonly NodeDefinition[] = [
   {
@@ -432,7 +433,12 @@ export const authorableNodeDefinitions: readonly NodeDefinition[] = nodeDefiniti
   (definition) => definition.deprecation === undefined,
 );
 
-const nodeDefinitionsByType = new Map(nodeDefinitions.map((definition) => [definition.type, definition]));
+export const v1AuthorableNodeDefinitions: readonly NodeDefinition[] = V1_NODE_DEFINITIONS;
+
+const nodeDefinitionsByType = new Map([
+  ...nodeDefinitions.map((definition) => [definition.type, definition] as const),
+  ...V1_NODE_DEFINITIONS.map((definition) => [definition.type, definition] as const),
+]);
 
 /**
  * Looks up a node definition by its ReactFlow type key.

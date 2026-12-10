@@ -5,19 +5,19 @@
 Keep World package reference bundles coherent, verified, and read-only during runtime refresh and scheduled validation.
 ## Requirements
 ### Requirement: Remote World package references are atomic
-The system MUST treat each maintained remote target's published package ID, original package ID, Object Registry ID, Server Address Registry ID, source version tag, toolchain version, provenance, verification date, deploy-cache mapping, and checked-in resolution snapshot as one atomic reference bundle. The system MUST NOT activate a bundle assembled from fields belonging to different original package lineages or source versions.
+The system MUST treat each maintained remote v1 target's `world.json` manifest—including `chainId`, every deployed v1 package (`core`, `character`, `metadata`, `creation`, `variant`, `power`, `inventory`, `generic_module`, `killmail`, and optional `currency`) with its `originalId`/`publishedAt`/`version`, all shared object references (`ObjectRegistry`, `VariantRegistry`, `KillmailRegistry`, `AdminACL`, and optional `EveCurrency`), `sourceVersionTag`, `toolchainVersion`, verification date, and checked-in dependency snapshot—as one atomic reference bundle. The system MUST NOT activate a bundle assembled from packages or shared objects belonging to different deployments or source revisions, and MUST keep undeployed environments (such as `live` before Stillness rollout) write-gated until a complete `world.json` bundle is verified.
 
-#### Scenario: Complete replacement bundle
-- **WHEN** a maintained target changes to a package whose `original-id` differs from the checked-in original package ID
-- **THEN** the system requires the package identity, lineage-bound registry IDs, source tag, toolchain metadata, cache mapping, and snapshot to be updated and verified together
+#### Scenario: Complete v1 target manifest
+- **WHEN** a maintained v1 target (`testnet:dev`, `testnet:test`, or `testnet:stillness` once deployed) provides a complete `world.json` bundle with matching source revision
+- **THEN** the target activates atomically for compilation, PTB construction, and terminal export
 
-#### Scenario: Package upgrade within one lineage
-- **WHEN** a maintained target's `published-at` changes while its `original-id` remains unchanged
-- **THEN** the system classifies the change as an upgrade and verifies all bundle fields before activating the new published package ID
+#### Scenario: Placeholder-only target remains write-gated
+- **WHEN** `deployments/live/world.json` contains only MVR `appCap` placeholders without `chainId`, `packages`, or `sharedObjects`
+- **THEN** validation marks `testnet:stillness` as undeployed and keeps deployment writes gated while allowing authoring and testing against deployed `testnet:dev` or `testnet:test` targets
 
-#### Scenario: Mixed-lineage bundle
-- **WHEN** package identity metadata belongs to one original package lineage but a configured registry belongs to another lineage
-- **THEN** validation fails and deployment to that target remains unavailable
+#### Scenario: Environment without currency package
+- **WHEN** a deployed target manifest (such as `testnet:test`) omits `packages.currency` and `sharedObjects.EveCurrency`
+- **THEN** validation accepts the bundle as valid with `hasEveCurrency: false`, and payment flows default to `sui::sui::SUI` instead of failing target resolution
 
 ### Requirement: Maintained target references match verified deployments
 The checked-in Stillness bundle MUST describe the replacement package with published and original ID `0x8b8a46ed766fa1358ce7c5c51f6a164b13d627a63e45343f69ed0ba0446c1aa1`, Object Registry `0xf6aed9361acc0d7021672b653ebe9dae45d88e11fecef01cc5434c8f60ae764f`, Server Address Registry `0xdb5f40fd5659e4f21d6b07ed3cedcd532a21a6054815a7b3fe3817631ed6dbd2`, source tag `v0.0.24`, and toolchain version `1.74.0`. The checked-in Utopia bundle MUST remain on its currently verified package lineage and source tag `v0.0.21` unless a later reviewed deployment change is verified atomically.
@@ -143,3 +143,4 @@ The project documentation MUST explain authority precedence, upgrade-versus-repl
 #### Scenario: Maintainer rolls back an invalid update
 - **WHEN** post-update verification fails
 - **THEN** the runbook provides an atomic rollback procedure that keeps the affected target unavailable rather than restoring partial runtime overrides
+

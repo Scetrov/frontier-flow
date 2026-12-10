@@ -298,37 +298,21 @@ describe("App", () => {
     }]));
   }
 
-  it("restores a persisted authorize view with no deployment of its own", () => {
+  it("falls back from hidden legacy v0 authorize view to visual", () => {
     persistView("authorize");
-
-    render(<App />);
-
-    expect(headerSpy).toHaveBeenLastCalledWith(expect.objectContaining({ activeView: "authorize", hasAuthorizeAccess: true }));
-  });
-
-  it("keeps authorize reachable while simulate stays gated until something can be simulated", () => {
-    persistView("authorize");
-
-    render(<App />);
-
-    expect(headerSpy).toHaveBeenLastCalledWith(expect.objectContaining({ hasAuthorizeAccess: true, hasSimulateAccess: false }));
-  });
-
-  it("falls back from simulate to visual when there is nothing to simulate", () => {
-    persistView("simulate");
 
     render(<App />);
 
     expect(headerSpy).toHaveBeenLastCalledWith(expect.objectContaining({ activeView: "visual" }));
   });
 
-  it("restores a persisted simulate view when a shared package is saved", () => {
+  it("falls back from hidden legacy v0 simulate view to visual even when a shared package is saved", () => {
     persistSharedExtension();
     persistView("simulate");
 
     render(<App />);
 
-    expect(headerSpy).toHaveBeenLastCalledWith(expect.objectContaining({ activeView: "simulate", hasSimulateAccess: true }));
+    expect(headerSpy).toHaveBeenLastCalledWith(expect.objectContaining({ activeView: "visual" }));
   });
 
   it("persists the primary view when the header switches tabs", () => {

@@ -5,6 +5,7 @@
     "": {
       "name": "frontier-flow",
       "dependencies": {
+        "@evefrontier/world-sdk": "1.1.25",
         "@mysten/dapp-kit-core": "2.0.1",
         "@mysten/dapp-kit-react": "3.0.1",
         "@mysten/sui": "3.0.1",
@@ -128,6 +129,8 @@
     "@emnapi/runtime": ["@emnapi/runtime@1.11.1", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-vgj7R3y3Wgx24IQaGPA/R6YFXLHVMOZ0uVEyIQPaWs+rd1AzfEMXlAC22FYwO1XkKR6NPsq7mUandH8oIRdZFw=="],
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@1.2.2", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA=="],
+
+    "@evefrontier/world-sdk": ["@evefrontier/world-sdk@1.1.25", "", { "dependencies": { "@noble/hashes": "^2.4.0" }, "peerDependencies": { "@mysten/sui": "^3.0.1" } }, "sha512-nBqbTkHtcAWXcatiK63c6qXstoxrryzq5Y5Hxc2ptTi74d28Kxf4u+XNlbw743tFWuHoc4x+DK5EWQ0W0jmhxA=="],
 
     "@exodus/bytes": ["@exodus/bytes@1.16.0", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA=="],
 

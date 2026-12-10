@@ -17,11 +17,11 @@ describe("Header", () => {
     expect(screen.getByRole("button", { name: "Visual" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Code" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Deploy" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Authorize" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Simulate" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Authorize" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Simulate" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sign in with GitHub" })).toBeVisible();
     expect(screen.getByText("Wallet Status Slot")).toBeVisible();
-    expect(screen.getAllByText("▶")).toHaveLength(4);
+    expect(screen.getAllByText("▶")).toHaveLength(2);
   });
 
   it("disables the move and deploy tabs until automatic compile has settled", () => {
@@ -56,13 +56,9 @@ describe("Header", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Code" }));
     fireEvent.click(screen.getByRole("button", { name: "Deploy" }));
-    fireEvent.click(screen.getByRole("button", { name: "Authorize" }));
-    fireEvent.click(screen.getByRole("button", { name: "Simulate" }));
 
     expect(onViewChange).toHaveBeenCalledWith("move");
     expect(onViewChange).toHaveBeenCalledWith("deploy");
-    expect(onViewChange).toHaveBeenCalledWith("authorize");
-    expect(onViewChange).toHaveBeenCalledWith("simulate");
     expect(screen.getByRole("button", { name: "Visual" })).toHaveAttribute("aria-current", "page");
   });
 
@@ -82,29 +78,11 @@ describe("Header", () => {
     expect(screen.queryByRole("button", { name: "Start tutorial" })).not.toBeInTheDocument();
   });
 
-  it("keeps the Authorize tab reachable so a shared package can be authorized without deploying", () => {
-    render(<Header activeView="visual" canAccessDeploy={true} canAccessMove={true} hasAuthorizeAccess={true} hasSimulateAccess={false} onViewChange={() => undefined} />);
-
-    const authorizeButton = screen.getByRole("button", { name: "Authorize" });
-
-    expect(authorizeButton).not.toBeDisabled();
-    expect(authorizeButton).not.toHaveAttribute("aria-disabled");
-  });
-
-  it("disables the Simulate tab until a contract or shared package is available", () => {
-    render(<Header activeView="visual" canAccessDeploy={true} canAccessMove={true} hasAuthorizeAccess={true} hasSimulateAccess={false} onViewChange={() => undefined} />);
-
-    const simulateButton = screen.getByRole("button", { name: "Simulate" });
-
-    expect(simulateButton).toBeDisabled();
-    expect(simulateButton).toHaveAttribute("aria-disabled", "true");
-    expect(simulateButton).toHaveAttribute("title", "Deploy a contract or add a shared logic package first");
-  });
-
-  it("enables the Simulate tab once a shared package is available", () => {
+  it("keeps legacy v0 Authorize and Simulate views hidden from primary navigation", () => {
     render(<Header activeView="visual" canAccessDeploy={true} canAccessMove={true} hasAuthorizeAccess={true} hasSimulateAccess={true} onViewChange={() => undefined} />);
 
-    expect(screen.getByRole("button", { name: "Simulate" })).not.toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Authorize" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Simulate" })).not.toBeInTheDocument();
   });
 
   it("does not surface lifecycle automation actions outside the current feature scope", () => {

@@ -228,16 +228,16 @@ function getInitialAppState(): InitialAppState {
 }
 
 /**
- * Restore a persisted view only if it is still reachable. Authorize always is:
- * a turret owner may point at a package published by anyone. Simulate needs a
- * contract to run against -- their own deployment, or a saved shared one.
+ * Restore a persisted view only if it is currently exposed. Legacy v0 turret
+ * views (`authorize`, `simulate`) are hidden for now while their components
+ * remain in the codebase; persisted sessions fall back to `visual`.
  */
 function resolveInitialView(
   storedView: PrimaryView,
-  deploymentState: StoredDeploymentState | null,
-  hasSharedExtensions: boolean,
+  _deploymentState: StoredDeploymentState | null,
+  _hasSharedExtensions: boolean,
 ): PrimaryView {
-  if (storedView === "simulate" && deploymentState === null && !hasSharedExtensions) return "visual";
+  if (storedView === "authorize" || storedView === "simulate") return "visual";
   return storedView;
 }
 
@@ -444,9 +444,15 @@ function AppMainContent({
   }
 
   if (activeView === "deploy") {
+    const activeContract = getCurrentActiveContract();
     return (
       <Suspense fallback={<MainContentFallback ariaLabel="Deploy workflow loading" />}>
-        <DeployWorkflowView deployment={deployment} deploymentState={authorizeDeploymentState} />
+        <DeployWorkflowView
+          activeEdges={activeContract.edges}
+          activeNodes={activeContract.nodes}
+          deployment={deployment}
+          deploymentState={authorizeDeploymentState}
+        />
       </Suspense>
     );
   }
@@ -510,8 +516,8 @@ function resolveActiveView(input: {
   readonly canAccessCompiledWorkflow: boolean;
   readonly hasSharedExtensions: boolean;
 }): PrimaryView {
-  if (input.activeView === "simulate" && input.authorizeDeploymentState === null && !input.hasSharedExtensions) {
-    return input.canAccessCompiledWorkflow ? "deploy" : "visual";
+  if (input.activeView === "authorize" || input.activeView === "simulate") {
+    return "visual";
   }
 
   if ((input.activeView === "move" || input.activeView === "deploy") && !input.canAccessCompiledWorkflow) {

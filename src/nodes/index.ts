@@ -1,12 +1,15 @@
 import type { NodeTypes } from "@xyflow/react";
 
-import { nodeDefinitions } from "../data/node-definitions";
+import { nodeDefinitions, v1AuthorableNodeDefinitions } from "../data/node-definitions";
 
 import { createNodeComponent, iconByNodeType } from "./createNode";
 
 /**
- * Stable ReactFlow node registry generated from the contract-aligned definitions.
+ * Stable ReactFlow node registry generated from both legacy and Cycle 8 v1 definitions.
  */
 export const flowNodeTypes: NodeTypes = Object.fromEntries(
-  nodeDefinitions.map((definition) => [definition.type, createNodeComponent(iconByNodeType[definition.type])]),
+  [...nodeDefinitions, ...v1AuthorableNodeDefinitions].map((definition) => [
+    definition.type,
+    createNodeComponent(iconByNodeType[definition.type]),
+  ]),
 );
