@@ -7,116 +7,1126 @@
   <link rel="stylesheet" href="compositions.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+
   <header class="masthead">
-    <div class="identity"><img src="../../public/LogoSquare@2x.png" width="40" height="40" alt=""><div><span class="eyebrow">Design preview</span><strong>Frontier Flow</strong></div></div>
-    <div class="target"><span aria-hidden="true"></span> Stillness · Testnet concept</div>
+    <div class="identity">
+      <img src="../../public/LogoSquare@2x.png" width="40" height="40" alt="Frontier Flow logo">
+      <div>
+        <span class="eyebrow">Cycle 8 Design Preview</span>
+        <strong>Frontier Flow</strong>
+      </div>
+    </div>
+    <div class="target"><span aria-hidden="true"></span> world-contracts v1.1.25 · Stillness</div>
   </header>
-  <main>
+
+  <main id="main-content" tabindex="-1">
     <div class="intro">
-      <p class="eyebrow">Cycle 8 / World Contracts v1</p>
-      <h1>Inventory &amp; Fuel</h1>
-      <p>Three compositions for working with existing entities. These are static mockups: they do not connect a wallet, query Stillness, or submit transactions.</p>
-      <nav aria-label="Compositions">
-        <a href="#move-cargo"><span>01</span> Move cargo</a>
-        <a href="#barter"><span>02</span> Barter</a>
-        <a href="#refuel"><span>03</span> Refuel &amp; recover</a>
+      <p class="eyebrow">Cycle 8 / World Contracts v1 (main)</p>
+      <h1>Seven Player-Built Automations</h1>
+      <p class="intro-lead">
+        Static visual previews of typed-socket node graphs that compile to player-owned Sui Move
+        <code>Requirement</code> handlers, attach via <code>entity::enable_action</code> or ADR 0007
+        <code>access::set_rule</code>, and publish a standalone player terminal to <strong>Walrus Sites</strong>
+        linked in <code>metadata::Metadata.url</code>.
+      </p>
+
+      <ul class="legend" aria-label="Socket type legend">
+        <li><span class="swatch swatch-value" aria-hidden="true"></span><strong>Value</strong> type_id, variant_id, qty, EVE, time</li>
+        <li><span class="swatch swatch-entity" aria-hidden="true"></span><strong>Entity</strong> Creation, Character, Killmail, Manifest, Vault</li>
+        <li><span class="swatch swatch-signal" aria-hidden="true"></span><strong>Signal</strong> boolean gate, eligibility pass/fail</li>
+        <li><span class="swatch swatch-vector" aria-hidden="true"></span><strong>Vector</strong> Requirement pipeline, Tribe List, Item bundle</li>
+      </ul>
+
+      <nav class="jump-nav" aria-label="Compositions">
+        <a href="#vending"><span>01</span> EVE Vending &amp; Buyback</a>
+        <a href="#dynamic-pricing"><span>02</span> Dynamic Stock Pricing</a>
+        <a href="#tribe-rations"><span>03</span> Tribe-Tiered Rations</a>
+        <a href="#killmail-bounty"><span>04</span> Killmail Bounty Vault</a>
+        <a href="#kit-bundler"><span>05</span> Multi-Material Kit</a>
+        <a href="#billboard"><span>06</span> Rentable Billboard</a>
+        <a href="#pay-to-power"><span>07</span> Pay-to-Power &amp; Shedding</a>
       </nav>
     </div>
 
-    <section class="composition" id="move-cargo" aria-labelledby="cargo-heading">
+    <!-- 01: EVE Vending Machine & Buyback Station -->
+    <section class="composition" id="vending">
       <header class="composition-heading">
-        <div><p class="eyebrow">01 / Inventory</p><h2 id="cargo-heading">Move cargo</h2><p>Move 20 plates from your docked ship into the outpost’s supplies.</p></div>
-        <span class="tag">2 canvas blocks</span>
+        <div>
+          <p class="eyebrow">01 / Commerce · Inventory + Coin&lt;EVE&gt;</p>
+          <h2>EVE Vending Machine &amp; Buyback Station</h2>
+          <p>Sell outpost stock for <code>Coin&lt;EVE&gt;</code> and buy back ore from a funded shared vault—no owner presence required per trade.</p>
+        </div>
+        <div class="heading-tags">
+          <span class="tag">Custom Move: PayEve / PayoutEve</span>
+          <span class="tag">Docked ship</span>
+        </div>
       </header>
       <div class="workspace">
         <div class="canvas">
-          <div class="canvas-bar"><span>Visual designer</span><span>01 / Transfer</span></div>
-          <div class="lane">
-            <p class="lane-label">Transaction / Docked ship → Outpost</p>
-            <ol class="flow">
-              <li class="node inventory"><h3>Withdraw cargo</h3><dl><dt>Source</dt><dd>Ship · Cargo hold</dd><dt>Item</dt><dd>20 × Standard plate</dd></dl></li>
-              <li class="wire" aria-hidden="true"><span>Item</span></li>
-              <li class="node inventory"><h3>Deposit cargo</h3><dl><dt>Destination</dt><dd>Outpost · Supplies</dd><dt>Input</dt><dd>Withdrawn cargo</dd></dl></li>
-            </ol>
+          <div class="canvas-bar"><span>Visual Node Graph · Sell Lane ("buy_plates")</span><span>Constants → Requirements → Action Sink</span></div>
+          <div class="graph" data-edges="v1-item.type_id->v1-wd.type_id:value,v1-item.variant_id->v1-wd.variant_id:value,v1-qty.qty->v1-wd.qty:value,v1-inv.comp->v1-wd.comp:value,v1-price.eve->v1-pay.price:value,v1-treasury.addr->v1-pay.recipient:entity,v1-pay.req->v1-action.req1:vector,v1-wd.req->v1-action.req2:vector">
+            <svg class="graph-wires" aria-hidden="true"></svg>
+            <div class="graph-col">
+              <span class="col-label">1 · Constants &amp; Refs</span>
+              <article class="node node-constant" data-node="v1-item">
+                <div class="node-head"><h3>Item Type</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <div class="node-meta">Reinforced Plate · Standard</div>
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">88012</span> type_id</span><span class="pin pin-out t-value" data-out="v1-item.type_id"></span></li>
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">0</span> variant_id</span><span class="pin pin-out t-value" data-out="v1-item.variant_id"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v1-qty">
+                <div class="node-head"><h3>Quantity</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">20</span> units</span><span class="pin pin-out t-value" data-out="v1-qty.qty"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v1-inv">
+                <div class="node-head"><h3>Inventory Slot</h3><span class="node-kind">ref</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">0x51</span> component_id</span><span class="pin pin-out t-value" data-out="v1-inv.comp"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v1-price">
+                <div class="node-head"><h3>EVE Price</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">5.0</span> EVE</span><span class="pin pin-out t-value" data-out="v1-price.eve"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v1-treasury">
+                <div class="node-head"><h3>Treasury Address</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">0x9a..4f</span> owner</span><span class="pin pin-out t-entity" data-out="v1-treasury.addr"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">2 · Requirement Nodes</span>
+              <article class="node node-req" data-node="v1-pay">
+                <div class="node-head"><h3>Require EVE Payment</h3><span class="node-kind">move</span></div>
+                <div class="node-body">
+                  <div class="node-meta">custom::PayEve (Coin&lt;EVE&gt;)</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v1-pay.price"></span><span class="sock">price (EVE)</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v1-pay.req"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-entity" data-in="v1-pay.recipient"></span><span class="sock">recipient</span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-req" data-node="v1-wd">
+                <div class="node-head"><h3>Withdraw Requirement</h3><span class="node-kind">v1</span></div>
+                <div class="node-body">
+                  <div class="node-meta">inventory::withdraw_requirement</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v1-wd.type_id"></span><span class="sock">type_id</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v1-wd.req"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v1-wd.variant_id"></span><span class="sock">variant_id</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v1-wd.qty"></span><span class="sock">min = max qty</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v1-wd.comp"></span><span class="sock">component_id</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">3 · Entity Action Sink</span>
+              <article class="node node-sink" data-node="v1-action">
+                <div class="node-head"><h3>Expose Action</h3><span class="node-kind">sink</span></div>
+                <div class="node-body">
+                  <div class="node-meta">entity::enable_action("buy_plates")<br>set_rule&lt;CargoOut&gt;(some("buy_plates"), [])</div>
+                  <ul class="sockets">
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v1-action.req1"></span><span class="sock">1 · payment req</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v1-action.req2"></span><span class="sock">2 · withdraw req</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
           </div>
+          <p class="canvas-note">Companion buyback lane (<code>"sell_ore"</code>) wires <code>Item Type: Ore</code> → <code>Deposit Requirement</code> → <code>Payout EVE from Vault</code> + <code>set_rule&lt;CargoIn&gt;(some("sell_ore"), [])</code>.</p>
         </div>
-        <aside class="review" aria-label="Cargo transaction review">
-          <p class="eyebrow">Transaction review</p><h3>Move 20 plates</h3>
-          <dl class="changes"><div><dt>Ship · Cargo hold</dt><dd class="debit">−20 plates</dd></div><div><dt>Outpost · Supplies</dt><dd class="credit">+20 plates</dd></div></dl>
-          <h4>Requires</h4><p>Owner access for withdrawal, game-recorded docking, powered inventories, and room in Supplies.</p>
-          <p class="note">Both changes happen together, or neither does.</p><button disabled>Run transaction</button>
+
+        <aside class="review" aria-label="EVE Vending Machine deploy and Walrus terminal">
+          <div class="panel-block">
+            <p class="eyebrow">Owner Deploy</p>
+            <h3>Move Package + Setup PTB</h3>
+            <p>Publishes <code>PayEve</code> / <code>PayoutEve</code> handlers + shared <code>BuybackVault</code>, then registers both actions with action-scoped <code>CargoOut</code>/<code>CargoIn</code> rules so general stock stays locked.</p>
+            <div class="badge-row">
+              <span class="badge badge-move">Custom Move</span>
+            </div>
+          </div>
+          <hr>
+          <div class="panel-block walrus-card">
+            <p class="eyebrow">External Execution · Walrus Site</p>
+            <h3>Outpost Storefront Terminal</h3>
+            <code class="walrus-url">metadata.url → https://outpost-market.wal.app</code>
+            <p>Visiting pilots open this static page from the outpost’s in-game URL and execute atomically with their own Sui wallet.</p>
+            <dl class="changes">
+              <div><dt>Pilot pays</dt><dd class="debit">−5.0 EVE</dd></div>
+              <div><dt>Docked ship receives</dt><dd class="credit">+20 Plates</dd></div>
+            </dl>
+            <div class="walrus-actions">
+              <button disabled type="button">Buy 20 Plates (5 EVE)</button>
+              <button disabled type="button">Sell Ore (0.4 EVE/u)</button>
+            </div>
+          </div>
         </aside>
       </div>
     </section>
 
-    <section class="composition" id="barter" aria-labelledby="barter-heading">
+    <!-- 02: Stock-Aware Dynamic Pricing Vendor -->
+    <section class="composition" id="dynamic-pricing">
       <header class="composition-heading">
-        <div><p class="eyebrow">02 / Public action</p><h2 id="barter-heading">Offer and use a barter</h2><p>The station owner sets the terms. A visiting pilot runs the exchange.</p></div>
-        <span class="tag">1 owner block · 3 pilot blocks</span>
+        <div>
+          <p class="eyebrow">02 / Dynamic Economy · inventory::balance_of + Coin&lt;EVE&gt;</p>
+          <h2>Stock-Aware Dynamic Pricing Vendor</h2>
+          <p>One <code>Item Type</code> constant fans out to both a live stock reader and a withdraw rule; price scales automatically as outpost inventory drops.</p>
+        </div>
+        <div class="heading-tags">
+          <span class="tag">Custom Move: DynamicPriceEve</span>
+          <span class="tag">Shared Constant Fan-Out</span>
+        </div>
       </header>
       <div class="workspace">
         <div class="canvas">
-          <div class="canvas-bar"><span>Visual designer</span><span>02 / Exchange</span></div>
-          <div class="lane">
-            <p class="lane-label">Station owner / Apply action</p>
-            <div class="node action rule-node"><h3>Configure action · Fuel-for-lens</h3><dl><dt>Entity</dt><dd>Trading post</dd><dt>Access</dt><dd>Public</dd></dl><ol class="rules"><li>Accept exactly 1 × Standard fuel item</li><li>Release exactly 1 × Standard lens</li></ol></div>
+          <div class="canvas-bar"><span>Visual Node Graph · Scarcity Curve ("buy_fuel_dynamic")</span><span>Single Item Type → Live Balance + Withdraw</span></div>
+          <div class="graph graph-4" data-edges="v2-item.type_id->v2-bal.type_id:value,v2-item.variant_id->v2-bal.variant_id:value,v2-item.type_id->v2-wd.type_id:value,v2-item.variant_id->v2-wd.variant_id:value,v2-bal.stock->v2-pay.stock:value,v2-base.price->v2-pay.base:value,v2-target.stock->v2-pay.target:value,v2-qty.range->v2-wd.range:value,v2-pay.req->v2-action.req1:vector,v2-wd.req->v2-action.req2:vector">
+            <svg class="graph-wires" aria-hidden="true"></svg>
+            <div class="graph-col">
+              <span class="col-label">1 · Constants (Fan-Out)</span>
+              <article class="node node-constant" data-node="v2-item">
+                <div class="node-head"><h3>Item Type</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <div class="node-meta">Hydrogen Fuel · Standard</div>
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">88834</span> type_id</span><span class="pin pin-out t-value" data-out="v2-item.type_id"></span></li>
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">0</span> variant_id</span><span class="pin pin-out t-value" data-out="v2-item.variant_id"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v2-base">
+                <div class="node-head"><h3>Base Price</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">2.0</span> EVE / u</span><span class="pin pin-out t-value" data-out="v2-base.price"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v2-target">
+                <div class="node-head"><h3>Target Stock</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">500</span> units</span><span class="pin pin-out t-value" data-out="v2-target.stock"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v2-qty">
+                <div class="node-head"><h3>Order Bounds</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">1..50</span> min..max</span><span class="pin pin-out t-value" data-out="v2-qty.range"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">2 · On-Chain Reader</span>
+              <article class="node node-logic" data-node="v2-bal">
+                <div class="node-head"><h3>Read Stock Balance</h3><span class="node-kind">read</span></div>
+                <div class="node-body">
+                  <div class="node-meta">inventory::balance_of</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v2-bal.type_id"></span><span class="sock">type_id</span><span class="sock">stock</span><span class="pin pin-out t-value" data-out="v2-bal.stock"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v2-bal.variant_id"></span><span class="sock">variant_id</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">3 · Curve &amp; Withdraw Reqs</span>
+              <article class="node node-req" data-node="v2-pay">
+                <div class="node-head"><h3>Dynamic Price EVE</h3><span class="node-kind">move</span></div>
+                <div class="node-body">
+                  <div class="node-meta">base × target / max(stock, 1)<br>+ max_eve_paid cap</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v2-pay.stock"></span><span class="sock">stock</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v2-pay.req"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v2-pay.base"></span><span class="sock">base_price</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v2-pay.target"></span><span class="sock">target_stock</span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-req" data-node="v2-wd">
+                <div class="node-head"><h3>Withdraw Req</h3><span class="node-kind">v1</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v2-wd.type_id"></span><span class="sock">type_id</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v2-wd.req"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v2-wd.variant_id"></span><span class="sock">variant_id</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v2-wd.range"></span><span class="sock">min..max</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">4 · Action Sink</span>
+              <article class="node node-sink" data-node="v2-action">
+                <div class="node-head"><h3>Expose Action</h3><span class="node-kind">sink</span></div>
+                <div class="node-body">
+                  <div class="node-meta">enable_action<br>("buy_fuel_dynamic")</div>
+                  <ul class="sockets">
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v2-action.req1"></span><span class="sock">1 · dynamic EVE</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v2-action.req2"></span><span class="sock">2 · withdraw</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
           </div>
-          <div class="lane">
-            <p class="lane-label">Visiting pilot / Run transaction</p>
-            <ol class="flow">
-              <li class="node inventory"><h3>Withdraw fuel</h3><dl><dt>Source</dt><dd>My ship</dd><dt>Amount</dt><dd>1 × Standard fuel item</dd></dl></li>
-              <li class="wire" aria-hidden="true"><span>Fuel</span></li>
-              <li class="node action"><h3>Use fuel-for-lens</h3><dl><dt>Entity</dt><dd>Trading post</dd><dt>Result</dt><dd>1 × Standard lens</dd></dl></li>
-              <li class="wire" aria-hidden="true"><span>Lens</span></li>
-              <li class="node inventory"><h3>Deposit lens</h3><dl><dt>Destination</dt><dd>My ship</dd><dt>Inventory</dt><dd>Cargo hold</dd></dl></li>
-            </ol>
-          </div>
+          <p class="canvas-note">Changing <code>Item Type</code> updates both the on-chain stock check and the withdraw filter simultaneously.</p>
         </div>
-        <aside class="review" aria-label="Barter action and transaction review">
-          <p class="eyebrow">Owner review</p><h3>Expose a public offer</h3><p>Registers the ordered requirements on the trading post. It does not move cargo.</p><button disabled>Apply action</button>
+
+        <aside class="review" aria-label="Dynamic Pricing deploy and Walrus terminal">
+          <div class="panel-block">
+            <p class="eyebrow">Owner Deploy</p>
+            <h3>Self-Regulating Supply Depot</h3>
+            <p>Compiles the math expression into <code>DynamicPriceEve</code>, evaluating <code>inventory::balance_of</code> atomically during the trade so prices cannot go stale.</p>
+            <div class="badge-row">
+              <span class="badge badge-move">Custom Move</span>
+            </div>
+          </div>
           <hr>
-          <p class="eyebrow">Pilot review</p><h3>Exchange at trading post</h3>
-          <dl class="changes"><div><dt>Give</dt><dd class="debit">−1 fuel item</dd></div><div><dt>Receive</dt><dd class="credit">+1 lens</dd></div></dl>
-          <p class="note">Requires game-recorded docking and the exact item variants. No station-owner access is granted to the pilot.</p><button disabled>Run transaction</button>
+          <div class="panel-block walrus-card">
+            <p class="eyebrow">External Execution · Walrus Site</p>
+            <h3>Live Curve Terminal</h3>
+            <code class="walrus-url">metadata.url → https://fuel-curve.wal.app</code>
+            <p>Reads live stock (125 / 500 units → 8.0 EVE/u) and injects a buyer slippage cap into the PTB.</p>
+            <dl class="changes">
+              <div><dt>Quote (10 units)</dt><dd class="debit">−80.0 EVE max</dd></div>
+              <div><dt>Docked ship receives</dt><dd class="credit">+10 Fuel</dd></div>
+            </dl>
+            <div class="walrus-actions">
+              <button disabled type="button">Buy 10 Fuel (≤ 82 EVE)</button>
+            </div>
+          </div>
         </aside>
       </div>
     </section>
 
-    <section class="composition" id="refuel" aria-labelledby="fuel-heading">
+    <!-- 03: Tribe-Tiered Logistics / Ration Dispenser -->
+    <section class="composition" id="tribe-rations">
       <header class="composition-heading">
-        <div><p class="eyebrow">03 / Inventory + Fuel</p><h2 id="fuel-heading">Refuel &amp; recover</h2><p>Load fuel from a powered supply ship, then decide whether to restart the tripped outpost grid.</p></div>
-        <span class="tag">1 read · 2 refuel blocks · 1 restart block</span>
+        <div>
+          <p class="eyebrow">03 / Corp Logistics · Character Identity + Clock</p>
+          <h2>Tribe-Tiered Logistics &amp; Ration Dispenser</h2>
+          <p>Free daily rations for your tribe with an on-chain per-character cooldown, discounted pricing for allied tribes, blocked hostiles, and retail pricing for neutrals.</p>
+        </div>
+        <div class="heading-tags">
+          <span class="tag">Custom Move: TribeQuotaOrPay</span>
+          <span class="tag">Reuses Tribe List Model</span>
+        </div>
       </header>
       <div class="workspace">
         <div class="canvas">
-          <div class="canvas-bar"><span>Visual designer</span><span>03 / Recovery</span></div>
-          <div class="lane">
-            <p class="lane-label">Read / No signature</p>
-            <div class="node read compact-node"><h3>Inspect power grid</h3><dl><dt>Entity</dt><dd>Outpost</dd><dt>Result</dt><dd>Grid tripped · Main bay empty</dd></dl></div>
+          <div class="canvas-bar"><span>Visual Node Graph · Ration Rules ("claim_rations")</span><span>Tribe Lists + Cooldown → Tier Router → Quota Req</span></div>
+          <div class="graph graph-4" data-edges="v3-own.list->v3-tier.own:vector,v3-ally.list->v3-tier.ally:vector,v3-hostile.list->v3-tier.hostile:vector,v3-tier.price->v3-quota.price:value,v3-tier.allow->v3-quota.allow:signal,v3-cd.ms->v3-quota.window:value,v3-item.type_id->v3-wd.type_id:value,v3-item.variant_id->v3-wd.variant_id:value,v3-quota.req->v3-action.req1:vector,v3-wd.req->v3-action.req2:vector">
+            <svg class="graph-wires" aria-hidden="true"></svg>
+            <div class="graph-col">
+              <span class="col-label">1 · Lists &amp; Constants</span>
+              <article class="node node-constant" data-node="v3-own">
+                <div class="node-head"><h3>Tribe List · Own</h3><span class="node-kind">list</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">[98001]</span> own</span><span class="pin pin-out t-vector" data-out="v3-own.list"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v3-ally">
+                <div class="node-head"><h3>Tribe List · Allies</h3><span class="node-kind">list</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">[98014, 98022]</span> allies</span><span class="pin pin-out t-vector" data-out="v3-ally.list"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v3-hostile">
+                <div class="node-head"><h3>Tribe List · Hostile</h3><span class="node-kind">list</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">[99100]</span> blocked</span><span class="pin pin-out t-vector" data-out="v3-hostile.list"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v3-cd">
+                <div class="node-head"><h3>Cooldown Window</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">86400s</span> 24h</span><span class="pin pin-out t-value" data-out="v3-cd.ms"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v3-item">
+                <div class="node-head"><h3>Item Type</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <div class="node-meta">Ammo Pack · Qty 10</div>
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">77210</span> type_id</span><span class="pin pin-out t-value" data-out="v3-item.type_id"></span></li>
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">0</span> variant_id</span><span class="pin pin-out t-value" data-out="v3-item.variant_id"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">2 · Identity Router</span>
+              <article class="node node-logic" data-node="v3-tier">
+                <div class="node-head"><h3>Tribe Tier Router</h3><span class="node-kind">logic</span></div>
+                <div class="node-body">
+                  <div class="node-meta">identity::tribe_id<br>0 / 2 / 10 EVE</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-vector" data-in="v3-tier.own"></span><span class="sock">own</span><span class="sock">allow</span><span class="pin pin-out t-signal" data-out="v3-tier.allow"></span></li>
+                    <li class="socket-row"><span class="pin pin-in t-vector" data-in="v3-tier.ally"></span><span class="sock">allies</span><span class="sock">price</span><span class="pin pin-out t-value" data-out="v3-tier.price"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v3-tier.hostile"></span><span class="sock">blocked</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">3 · Requirements</span>
+              <article class="node node-req" data-node="v3-quota">
+                <div class="node-head"><h3>Quota / Pay Gate</h3><span class="node-kind">move</span></div>
+                <div class="node-body">
+                  <div class="node-meta">QuotaLedger + Clock</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-signal" data-in="v3-quota.allow"></span><span class="sock">allow</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v3-quota.req"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v3-quota.price"></span><span class="sock">price</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v3-quota.window"></span><span class="sock">window</span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-req" data-node="v3-wd">
+                <div class="node-head"><h3>Withdraw Req</h3><span class="node-kind">v1</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v3-wd.type_id"></span><span class="sock">type_id</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v3-wd.req"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v3-wd.variant_id"></span><span class="sock">variant_id</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">4 · Action Sink</span>
+              <article class="node node-sink" data-node="v3-action">
+                <div class="node-head"><h3>Expose Action</h3><span class="node-kind">sink</span></div>
+                <div class="node-body">
+                  <div class="node-meta">enable_action<br>("claim_rations")</div>
+                  <ul class="sockets">
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v3-action.req1"></span><span class="sock">1 · quota/pay</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v3-action.req2"></span><span class="sock">2 · withdraw</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
           </div>
-          <div class="lane">
-            <p class="lane-label">Transaction A / Refuel</p>
-            <ol class="flow">
-              <li class="node inventory"><h3>Withdraw fuel</h3><dl><dt>Source</dt><dd>Docked supply ship</dd><dt>Amount</dt><dd>20 kg of selected fuel</dd></dl></li>
-              <li class="wire" aria-hidden="true"><span>Fuel</span></li>
-              <li class="node fuel"><h3>Load fuel bay</h3><dl><dt>Destination</dt><dd>Outpost · Main bay</dd><dt>Input</dt><dd>Withdrawn fuel item</dd></dl></li>
-            </ol>
-          </div>
-          <div class="lane">
-            <p class="lane-label">Transaction B / After refuel confirmation</p>
-            <div class="node fuel compact-node"><h3>Power on grid</h3><dl><dt>Entity</dt><dd>Outpost</dd><dt>Afterwards</dt><dd>Recheck module power</dd></dl></div>
-          </div>
+          <p class="canvas-note">Handler checks <code>character::identity::owner(&amp;character) == ctx.sender()</code> so pilots cannot spoof another character’s tribe.</p>
         </div>
-        <aside class="review" aria-label="Refuel and restart review">
-          <p class="eyebrow">Transaction A / Refuel</p><h3>Load 20 kg into Main bay</h3>
-          <dl class="changes"><div><dt>Supply ship</dt><dd class="debit">−20 kg</dd></div><div><dt>Outpost · Main bay</dt><dd class="credit">+20 kg loaded</dd></div></dl>
-          <p class="warning"><strong>Sponsor required.</strong> The bay owner’s access is not enough to refuel. This action is unavailable until sponsorship is verified.</p><button disabled>Refuel</button>
+
+        <aside class="review" aria-label="Tribe-Tiered Rations deploy and Walrus terminal">
+          <div class="panel-block">
+            <p class="eyebrow">Owner Deploy</p>
+            <h3>Corp Supply Ledger</h3>
+            <p>Publishes <code>TribeQuotaOrPay</code> with a shared <code>QuotaLedger</code> keyed by <code>Character</code> ID. Works identically for tribe members, allies, and paying visitors.</p>
+            <div class="badge-row">
+              <span class="badge badge-move">Custom Move</span>
+            </div>
+          </div>
           <hr>
-          <p class="eyebrow">Transaction B / Restart</p><p class="note">Refuelling does not clear a trip. Restart separately if the entity exposes the operation and you have access.</p><button disabled>Power on</button>
+          <div class="panel-block walrus-card">
+            <p class="eyebrow">External Execution · Walrus Site</p>
+            <h3>Corp Ration Terminal</h3>
+            <code class="walrus-url">metadata.url → https://corp-rations.wal.app</code>
+            <p>Detects the connected wallet’s Character &amp; tribe, shows remaining cooldown or tier price, and runs the claim PTB.</p>
+            <dl class="changes">
+              <div><dt>Detected tier</dt><dd class="credit">Own Tribe · Free</dd></div>
+              <div><dt>Next cooldown</dt><dd>24h after claim</dd></div>
+            </dl>
+            <div class="walrus-actions">
+              <button disabled type="button">Claim Daily Rations (0 EVE)</button>
+            </div>
+          </div>
         </aside>
       </div>
     </section>
-    <footer><span>Frontier Flow / Cycle 8 · Static design preview</span><a href="README.md">Read composition notes</a></footer>
+
+    <!-- 04: Killmail Bounty Board / Trophy Vault -->
+    <section class="composition" id="killmail-bounty">
+      <header class="composition-heading">
+        <div>
+          <p class="eyebrow">04 / PvP Contracts · killmail::record + Coin&lt;EVE&gt;</p>
+          <h2>Killmail Bounty Board &amp; Trophy Vault</h2>
+          <p>Post a trustless bounty on a rival pilot, structure loss, or contested system. Hunters present a shared on-chain <code>Killmail</code> to claim <code>Coin&lt;EVE&gt;</code> or trophy gear once.</p>
+        </div>
+        <div class="heading-tags">
+          <span class="tag">Custom Move: VerifyKillmailBounty</span>
+          <span class="tag">No Docking for EVE Payout</span>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="canvas">
+          <div class="canvas-bar"><span>Visual Node Graph · Bounty Contract ("claim_bounty")</span><span>Target Constants → Killmail Matcher → Payout / Trophy</span></div>
+          <div class="graph graph-4" data-edges="v4-victim.id->v4-match.victim:value,v4-sys.id->v4-match.system:value,v4-time.ms->v4-match.since:value,v4-match.ok->v4-verify.ok:signal,v4-vault.eve->v4-verify.payout:value,v4-trophy.type_id->v4-wd.type_id:value,v4-verify.req->v4-action.req1:vector,v4-wd.req->v4-action.req2:vector">
+            <svg class="graph-wires" aria-hidden="true"></svg>
+            <div class="graph-col">
+              <span class="col-label">1 · Bounty Criteria</span>
+              <article class="node node-constant" data-node="v4-victim">
+                <div class="node-head"><h3>Target Victim ID</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">404921</span> victim_id</span><span class="pin pin-out t-value" data-out="v4-victim.id"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v4-sys">
+                <div class="node-head"><h3>Solar System ID</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">3000412</span> system</span><span class="pin pin-out t-value" data-out="v4-sys.id"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v4-time">
+                <div class="node-head"><h3>Contract Start</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">1765300000</span> ts</span><span class="pin pin-out t-value" data-out="v4-time.ms"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v4-vault">
+                <div class="node-head"><h3>Bounty Payout</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">500</span> EVE</span><span class="pin pin-out t-value" data-out="v4-vault.eve"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v4-trophy">
+                <div class="node-head"><h3>Trophy Item (Opt)</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">91004</span> type_id</span><span class="pin pin-out t-value" data-out="v4-trophy.type_id"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">2 · Killmail Reader</span>
+              <article class="node node-logic" data-node="v4-match">
+                <div class="node-head"><h3>Killmail Matcher</h3><span class="node-kind">read</span></div>
+                <div class="node-body">
+                  <div class="node-meta">killmail::record::*</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v4-match.victim"></span><span class="sock">victim</span><span class="sock">matches</span><span class="pin pin-out t-signal" data-out="v4-match.ok"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v4-match.system"></span><span class="sock">system</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v4-match.since"></span><span class="sock">min_ts</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">3 · Requirements</span>
+              <article class="node node-req" data-node="v4-verify">
+                <div class="node-head"><h3>Verify &amp; Pay EVE</h3><span class="node-kind">move</span></div>
+                <div class="node-body">
+                  <div class="node-meta">ClaimedTable + Vault</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-signal" data-in="v4-verify.ok"></span><span class="sock">matches</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v4-verify.req"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v4-verify.payout"></span><span class="sock">payout</span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-req" data-node="v4-wd">
+                <div class="node-head"><h3>Trophy Withdraw</h3><span class="node-kind">v1</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v4-wd.type_id"></span><span class="sock">type_id</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v4-wd.req"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">4 · Action Sink</span>
+              <article class="node node-sink" data-node="v4-action">
+                <div class="node-head"><h3>Expose Action</h3><span class="node-kind">sink</span></div>
+                <div class="node-body">
+                  <div class="node-meta">enable_action<br>("claim_bounty")</div>
+                  <ul class="sockets">
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v4-action.req1"></span><span class="sock">1 · verify + EVE</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v4-action.req2"></span><span class="sock">2 · trophy (opt)</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="canvas-note">CCP’s server creates <code>Killmail</code> objects on-chain; reading and verifying them inside a player bounty contract is 100% permissionless.</p>
+        </div>
+
+        <aside class="review" aria-label="Killmail Bounty deploy and Walrus terminal">
+          <div class="panel-block">
+            <p class="eyebrow">Owner Deploy</p>
+            <h3>Trustless Bounty Pool</h3>
+            <p>Deploys <code>VerifyKillmailBounty</code> with an anti-double-claim <code>Table&lt;ID, bool&gt;</code> and funded <code>Balance&lt;EVE&gt;</code>. EVE-only bounties need no docked ship at all.</p>
+            <div class="badge-row">
+              <span class="badge badge-move">Custom Move</span>
+              <span class="badge badge-walrus">Remote Claim OK</span>
+            </div>
+          </div>
+          <hr>
+          <div class="panel-block walrus-card">
+            <p class="eyebrow">External Execution · Walrus Site</p>
+            <h3>Public Bounty Board</h3>
+            <code class="walrus-url">metadata.url → https://corp-bounties.wal.app</code>
+            <p>Lists live targets, remaining pool (2,000 EVE), and claimed kills. Hunters pick their <code>Killmail</code> ID and claim directly.</p>
+            <dl class="changes">
+              <div><dt>Verified Killmail</dt><dd>#KM-88412 ✓</dd></div>
+              <div><dt>Hunter receives</dt><dd class="credit">+500 EVE</dd></div>
+            </dl>
+            <div class="walrus-actions">
+              <button disabled type="button">Claim 500 EVE Bounty</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 05: Multi-Material Kit Bundler / Crafting Exchange -->
+    <section class="composition" id="kit-bundler">
+      <header class="composition-heading">
+        <div>
+          <p class="eyebrow">05 / Atomic Recipes · Ordered Requirements + Variant Properties</p>
+          <h2>Multi-Material Kit Bundler &amp; Crafting Exchange</h2>
+          <p>Trade multiple input materials (with optional minimum <code>Variant</code> purity check) for a pre-packed multi-item kit in one atomic transaction.</p>
+        </div>
+        <div class="heading-tags">
+          <span class="tag">Zero-Move (Fixed) or Move (Purity)</span>
+          <span class="tag">Docked ship</span>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="canvas">
+          <div class="canvas-bar"><span>Visual Node Graph · Recipe ("craft_pvp_kit")</span><span>Multi-Input Constants → Ordered Reqs → Action</span></div>
+          <div class="graph" data-edges="v5-ore.type_id->v5-dep1.type_id:value,v5-ore.qty->v5-dep1.qty:value,v5-purity.min->v5-var.min:value,v5-carb.type_id->v5-dep2.type_id:value,v5-plate.type_id->v5-wd1.type_id:value,v5-lens.type_id->v5-wd2.type_id:value,v5-dep1.req->v5-action.r1:vector,v5-var.req->v5-action.r2:vector,v5-dep2.req->v5-action.r3:vector,v5-wd1.req->v5-action.r4:vector,v5-wd2.req->v5-action.r5:vector">
+            <svg class="graph-wires" aria-hidden="true"></svg>
+            <div class="graph-col">
+              <span class="col-label">1 · Recipe Constants</span>
+              <article class="node node-constant" data-node="v5-ore">
+                <div class="node-head"><h3>Input 1 · Iron Ore</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">60101 · v0</span> type_id</span><span class="pin pin-out t-value" data-out="v5-ore.type_id"></span></li>
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">50</span> qty</span><span class="pin pin-out t-value" data-out="v5-ore.qty"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v5-purity">
+                <div class="node-head"><h3>Min Purity (Opt)</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">≥ 80</span> prop #4</span><span class="pin pin-out t-value" data-out="v5-purity.min"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v5-carb">
+                <div class="node-head"><h3>Input 2 · Carbon</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">60109 · 20u</span> type_id</span><span class="pin pin-out t-value" data-out="v5-carb.type_id"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v5-plate">
+                <div class="node-head"><h3>Output 1 · Plates</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">88012 · 10u</span> type_id</span><span class="pin pin-out t-value" data-out="v5-plate.type_id"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v5-lens">
+                <div class="node-head"><h3>Output 2 · Lenses</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">55 · 2u</span> type_id</span><span class="pin pin-out t-value" data-out="v5-lens.type_id"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">2 · Ordered Requirements</span>
+              <article class="node node-req" data-node="v5-dep1">
+                <div class="node-head"><h3>Deposit Ore</h3><span class="node-kind">v1</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v5-dep1.type_id"></span><span class="sock">type_id</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v5-dep1.req"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v5-dep1.qty"></span><span class="sock">quantity</span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-req" data-node="v5-var">
+                <div class="node-head"><h3>Check Variant Purity</h3><span class="node-kind">move</span></div>
+                <div class="node-body">
+                  <div class="node-meta">variant::value_u64(prop_id) ≥ min</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v5-var.min"></span><span class="sock">min_purity</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v5-var.req"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-req" data-node="v5-dep2">
+                <div class="node-head"><h3>Deposit Carbon</h3><span class="node-kind">v1</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v5-dep2.type_id"></span><span class="sock">type_id</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v5-dep2.req"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-req" data-node="v5-wd1">
+                <div class="node-head"><h3>Withdraw Plates</h3><span class="node-kind">v1</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v5-wd1.type_id"></span><span class="sock">type_id</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v5-wd1.req"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-req" data-node="v5-wd2">
+                <div class="node-head"><h3>Withdraw Lenses</h3><span class="node-kind">v1</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v5-wd2.type_id"></span><span class="sock">type_id</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v5-wd2.req"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">3 · Action Sink</span>
+              <article class="node node-sink" data-node="v5-action">
+                <div class="node-head"><h3>Expose Action</h3><span class="node-kind">sink</span></div>
+                <div class="node-body">
+                  <div class="node-meta">entity::enable_action("craft_pvp_kit")<br>Ordered vector&lt;Requirement&gt;</div>
+                  <ul class="sockets">
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v5-action.r1"></span><span class="sock">1 · deposit 50 ore</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v5-action.r2"></span><span class="sock">2 · purity ≥ 80</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v5-action.r3"></span><span class="sock">3 · deposit 20 carbon</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v5-action.r4"></span><span class="sock">4 · release 10 plates</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v5-action.r5"></span><span class="sock">5 · release 2 lenses</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="canvas-note">Omitting <code>Check Variant Purity</code> emits a <strong>zero-Move</strong> owner setup PTB using built-in <code>inventory</code> requirements alone.</p>
+        </div>
+
+        <aside class="review" aria-label="Multi-Material Kit deploy and Walrus terminal">
+          <div class="panel-block">
+            <p class="eyebrow">Owner Deploy</p>
+            <h3>Atomic Recipe Pipeline</h3>
+            <p>Compiles fixed recipes directly to <code>entity::enable_action</code> with zero Move deployment; adds a minimal Move handler only when purity or EVE fee nodes are wired in.</p>
+            <div class="badge-row">
+              <span class="badge badge-ok">Zero-Move Optional</span>
+            </div>
+          </div>
+          <hr>
+          <div class="panel-block walrus-card">
+            <p class="eyebrow">External Execution · Walrus Site</p>
+            <h3>Kit Assembly Terminal</h3>
+            <code class="walrus-url">metadata.url → https://pvp-kits.wal.app</code>
+            <p>Checks the docked ship’s cargo against all inputs before signing and runs the full multi-item exchange atomically.</p>
+            <dl class="changes">
+              <div><dt>Give (2 inputs)</dt><dd class="debit">−50 Ore, −20 Carbon</dd></div>
+              <div><dt>Receive (kit)</dt><dd class="credit">+10 Plates, +2 Lenses</dd></div>
+            </dl>
+            <div class="walrus-actions">
+              <button disabled type="button">Exchange for PvP Kit</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 06: Rentable / Auctionable Station Billboard -->
+    <section class="composition" id="billboard">
+      <header class="composition-heading">
+        <div>
+          <p class="eyebrow">06 / Public Identity · metadata::edit + Coin&lt;EVE&gt; + Clock</p>
+          <h2>Rentable &amp; Auctionable Station Billboard</h2>
+          <p>Let any pilot pay <code>Coin&lt;EVE&gt;</code> to lease your Creation’s in-game <code>name</code>, <code>description</code>, and <code>url</code> for 24 hours—or outbid the current sponsor. No docking required.</p>
+        </div>
+        <div class="heading-tags">
+          <span class="tag">Custom Move: RentBillboard</span>
+          <span class="tag">No Docking Needed</span>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="canvas">
+          <div class="canvas-bar"><span>Visual Node Graph · Billboard Lease ("rent_billboard")</span><span>Lease Constants → Clock/Bid Gate → metadata::edit</span></div>
+          <div class="graph" data-edges="v6-rent.eve->v6-gate.min_rent:value,v6-win.ms->v6-gate.duration:value,v6-bump.pct->v6-gate.bump:value,v6-treasury.addr->v6-gate.recipient:entity,v6-slot.comp->v6-meta.comp:value,v6-gate.req->v6-action.r1:vector,v6-meta.req->v6-action.r2:vector">
+            <svg class="graph-wires" aria-hidden="true"></svg>
+            <div class="graph-col">
+              <span class="col-label">1 · Lease Constants</span>
+              <article class="node node-constant" data-node="v6-rent">
+                <div class="node-head"><h3>Minimum Rent</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">25</span> EVE</span><span class="pin pin-out t-value" data-out="v6-rent.eve"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v6-win">
+                <div class="node-head"><h3>Lease Duration</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">24h</span> duration_ms</span><span class="pin pin-out t-value" data-out="v6-win.ms"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v6-bump">
+                <div class="node-head"><h3>Outbid Increment</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">+20%</span> buyout_bps</span><span class="pin pin-out t-value" data-out="v6-bump.pct"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v6-treasury">
+                <div class="node-head"><h3>Owner Treasury</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">0x9a..4f</span> recipient</span><span class="pin pin-out t-entity" data-out="v6-treasury.addr"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v6-slot">
+                <div class="node-head"><h3>Metadata Slot</h3><span class="node-kind">ref</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">metadata::id</span> component</span><span class="pin pin-out t-value" data-out="v6-slot.comp"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">2 · Lease &amp; Edit Requirements</span>
+              <article class="node node-req" data-node="v6-gate">
+                <div class="node-head"><h3>Rent / Outbid Gate</h3><span class="node-kind">move</span></div>
+                <div class="node-body">
+                  <div class="node-meta">Clock ≥ expires_ms OR bid ≥ cur × 1.2<br>Transfers Coin&lt;EVE&gt; → owner</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v6-gate.min_rent"></span><span class="sock">min_rent</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v6-gate.req"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v6-gate.duration"></span><span class="sock">duration_ms</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v6-gate.bump"></span><span class="sock">buyout_bps</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-entity" data-in="v6-gate.recipient"></span><span class="sock">recipient</span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-req" data-node="v6-meta">
+                <div class="node-head"><h3>Metadata Edit Req</h3><span class="node-kind">v1</span></div>
+                <div class="node-body">
+                  <div class="node-meta">metadata::edit_requirement()</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v6-meta.comp"></span><span class="sock">component</span><span class="sock">req</span><span class="pin pin-out t-vector" data-out="v6-meta.req"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">3 · Action Sink</span>
+              <article class="node node-sink" data-node="v6-action">
+                <div class="node-head"><h3>Expose Action</h3><span class="node-kind">sink</span></div>
+                <div class="node-body">
+                  <div class="node-meta">entity::enable_action("rent_billboard")</div>
+                  <ul class="sockets">
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v6-action.r1"></span><span class="sock">1 · rent / outbid</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v6-action.r2"></span><span class="sock">2 · metadata::edit</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="canvas-note"><code>metadata::edit</code> checks only <code>metadata::edit_requirement()</code>—no docking or power check needed.</p>
+        </div>
+
+        <aside class="review" aria-label="Rentable Billboard deploy and Walrus terminal">
+          <div class="panel-block">
+            <p class="eyebrow">Owner Deploy</p>
+            <h3>Zero-Docking Monetization</h3>
+            <p>Publishes <code>RentBillboard</code> + shared <code>BillboardLease</code> state and attaches it directly in front of <code>metadata::edit_requirement()</code>.</p>
+            <div class="badge-row">
+              <span class="badge badge-move">Custom Move</span>
+              <span class="badge badge-walrus">No Docking</span>
+            </div>
+          </div>
+          <hr>
+          <div class="panel-block walrus-card">
+            <p class="eyebrow">External Execution · Walrus Site</p>
+            <h3>Station Billboard Console</h3>
+            <code class="walrus-url">https://gate-billboard.wal.app</code>
+            <p>Shows current banner, lease timer (06h 15m left), and minimum buyout (30 EVE). Submitting updates in-game metadata atomically.</p>
+            <dl class="changes">
+              <div><dt>Sponsor pays</dt><dd class="debit">−30.0 EVE</dd></div>
+              <div><dt>Entity updates</dt><dd class="credit">Name, Desc &amp; URL</dd></div>
+            </dl>
+            <div class="walrus-actions">
+              <button disabled type="button">Outbid &amp; Set Billboard (30 EVE)</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 07: Pay-to-Power & Emergency Load-Shedding Policy -->
+    <section class="composition" id="pay-to-power">
+      <header class="composition-heading">
+        <div>
+          <p class="eyebrow">07 / ADR 0007 Policy · Power Grid + Manifest + Coin&lt;EVE&gt;</p>
+          <h2>Pay-to-Power &amp; Emergency Load-Shedding Policy</h2>
+          <p>Attach a custom Move rule to <code>access::set_rule&lt;OperateModule&gt;</code> so allies can pay EVE to activate modules on demand, or officers can shed loads when projected fuel drops below a floor.</p>
+        </div>
+        <div class="heading-tags">
+          <span class="tag">ADR 0007 Policy Rule</span>
+          <span class="tag">No Docking Needed</span>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="canvas">
+          <div class="canvas-bar"><span>Visual Node Graph · Permission Policy (OperateModule)</span><span>Fuel Floor + Manifest + EVE → OR Gate → Policy Sink</span></div>
+          <div class="graph graph-4" data-edges="v7-grid.ent->v7-low.ent:entity,v7-floor.kg->v7-low.floor:value,v7-man.id->v7-mem.man:entity,v7-fee.eve->v7-pay.price:value,v7-low.ok->v7-req.low_fuel:signal,v7-mem.ok->v7-req.officer:signal,v7-pay.ok->v7-req.paid:signal,v7-req.req->v7-policy.rule:vector">
+            <svg class="graph-wires" aria-hidden="true"></svg>
+            <div class="graph-col">
+              <span class="col-label">1 · Grid, Floor &amp; Fee</span>
+              <article class="node node-constant" data-node="v7-grid">
+                <div class="node-head"><h3>Outpost Entity</h3><span class="node-kind">ref</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">Outpost #14</span> entity</span><span class="pin pin-out t-entity" data-out="v7-grid.ent"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v7-floor">
+                <div class="node-head"><h3>Fuel Floor</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">50 kg</span> floor</span><span class="pin pin-out t-value" data-out="v7-floor.kg"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v7-man">
+                <div class="node-head"><h3>Officers Manifest</h3><span class="node-kind">ref</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">0x4c..19</span> manifest</span><span class="pin pin-out t-entity" data-out="v7-man.id"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-constant" data-node="v7-fee">
+                <div class="node-head"><h3>Pay-to-Power Fee</h3><span class="node-kind">const</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row out-only"><span class="sock"><span class="sock-val">5.0</span> EVE</span><span class="pin pin-out t-value" data-out="v7-fee.eve"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">2 · Checks &amp; Readers</span>
+              <article class="node node-logic" data-node="v7-low">
+                <div class="node-head"><h3>Fuel Below Floor</h3><span class="node-kind">read</span></div>
+                <div class="node-body">
+                  <div class="node-meta">projected_fuel &lt; floor</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-entity" data-in="v7-low.ent"></span><span class="sock">entity</span><span class="sock">low_fuel</span><span class="pin pin-out t-signal" data-out="v7-low.ok"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-value" data-in="v7-low.floor"></span><span class="sock">floor</span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-logic" data-node="v7-mem">
+                <div class="node-head"><h3>Manifest Member</h3><span class="node-kind">read</span></div>
+                <div class="node-body">
+                  <div class="node-meta">manifest::contains</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-entity" data-in="v7-mem.man"></span><span class="sock">manifest</span><span class="sock">officer</span><span class="pin pin-out t-signal" data-out="v7-mem.ok"></span></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="node node-logic" data-node="v7-pay">
+                <div class="node-head"><h3>EVE Payment Check</h3><span class="node-kind">pay</span></div>
+                <div class="node-body">
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-value" data-in="v7-pay.price"></span><span class="sock">fee</span><span class="sock">paid</span><span class="pin pin-out t-signal" data-out="v7-pay.ok"></span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">3 · Custom Policy Req</span>
+              <article class="node node-req" data-node="v7-req">
+                <div class="node-head"><h3>Pay OR Emergency</h3><span class="node-kind">move</span></div>
+                <div class="node-body">
+                  <div class="node-meta">(low_fuel AND officer)<br>OR paid</div>
+                  <ul class="sockets">
+                    <li class="socket-row"><span class="pin pin-in t-signal" data-in="v7-req.low_fuel"></span><span class="sock">low_fuel</span><span class="sock">rule</span><span class="pin pin-out t-vector" data-out="v7-req.req"></span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-signal" data-in="v7-req.officer"></span><span class="sock">officer</span></li>
+                    <li class="socket-row in-only"><span class="pin pin-in t-signal" data-in="v7-req.paid"></span><span class="sock">paid</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="graph-col">
+              <span class="col-label">4 · Policy Sink</span>
+              <article class="node node-sink" data-node="v7-policy">
+                <div class="node-head"><h3>Set Access Rule</h3><span class="node-kind">sink</span></div>
+                <div class="node-body">
+                  <div class="node-meta">access::set_rule<br>&lt;OperateModule&gt;</div>
+                  <ul class="sockets">
+                    <li class="socket-row in-only"><span class="pin pin-in t-vector" data-in="v7-policy.rule"></span><span class="sock">policy rule</span></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="canvas-note">Targets <code>grid_load::set_desired_state</code> / <code>power_grid::set_power_grid</code> (player-callable). Sponsor-gated <code>deposit_fuel_item</code> is intentionally excluded.</p>
+        </div>
+
+        <aside class="review" aria-label="Pay-to-Power deploy and Walrus terminal">
+          <div class="panel-block">
+            <p class="eyebrow">Owner Deploy</p>
+            <h3>Programmable Grid Policy</h3>
+            <p>Installs the custom Move <code>Requirement</code> straight onto the outpost’s ADR 0007 <code>Policy</code>. The owner always retains override via <code>verify_owner</code>.</p>
+            <div class="badge-row">
+              <span class="badge badge-move">Custom Move</span>
+              <span class="badge badge-walrus">ADR 0007 Rule</span>
+            </div>
+          </div>
+          <hr>
+          <div class="panel-block walrus-card">
+            <p class="eyebrow">External Execution · Walrus Site</p>
+            <h3>Outpost Power Terminal</h3>
+            <code class="walrus-url">metadata.url → https://outpost-grid.wal.app</code>
+            <p>Reads live <code>power_grid::projected_snapshot</code> (fuel: 38 kg — below 50 kg floor!) and exposes active controls.</p>
+            <dl class="changes">
+              <div><dt>Projected fuel</dt><dd class="debit">38 kg (&lt; 50 kg)</dd></div>
+              <div><dt>Officer override</dt><dd class="credit">Active · 0 EVE</dd></div>
+            </dl>
+            <div class="walrus-actions">
+              <button disabled type="button">Shed Auxiliary Load (Officer)</button>
+              <button disabled type="button">Spin Up Module (5 EVE)</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <span>Frontier Flow / Cycle 8 · world-contracts v1.1.25 · Static design preview</span>
+      <a href="README.md">Read composition notes</a>
+    </footer>
   </main>
+
+  <script>
+    (() => {
+      const COLORS = {
+        value: "#1abc9c",
+        entity: "#54a0ff",
+        signal: "#fafae5",
+        vector: "#9b59b6",
+      };
+
+      function drawGraph(graph) {
+        const svg = graph.querySelector(".graph-wires");
+        if (!svg) return;
+        const rect = graph.getBoundingClientRect();
+        if (rect.width === 0 || getComputedStyle(svg).display === "none") {
+          svg.innerHTML = "";
+          return;
+        }
+
+        const ns = "http://www.w3.org/2000/svg";
+        svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+        svg.innerHTML = "";
+
+        const defs = document.createElementNS(ns, "defs");
+        for (const [type, color] of Object.entries(COLORS)) {
+          const marker = document.createElementNS(ns, "marker");
+          marker.setAttribute("id", `arrow-${graph.closest("section").id}-${type}`);
+          marker.setAttribute("viewBox", "0 0 8 8");
+          marker.setAttribute("refX", "7");
+          marker.setAttribute("refY", "4");
+          marker.setAttribute("markerWidth", "6");
+          marker.setAttribute("markerHeight", "6");
+          marker.setAttribute("orient", "auto");
+          const poly = document.createElementNS(ns, "polygon");
+          poly.setAttribute("points", "0,1 8,4 0,7");
+          poly.setAttribute("fill", color);
+          marker.appendChild(poly);
+          defs.appendChild(marker);
+        }
+        svg.appendChild(defs);
+
+        const edges = (graph.dataset.edges || "").split(",").filter(Boolean);
+        for (const spec of edges) {
+          const [pair, type = "value"] = spec.split(":");
+          const [srcKey, dstKey] = pair.split("->");
+          const srcEl = graph.querySelector(`[data-out="${srcKey}"]`);
+          const dstEl = graph.querySelector(`[data-in="${dstKey}"]`);
+          if (!srcEl || !dstEl) continue;
+
+          const s = srcEl.getBoundingClientRect();
+          const d = dstEl.getBoundingClientRect();
+          const x1 = s.left + s.width / 2 - rect.left;
+          const y1 = s.top + s.height / 2 - rect.top;
+          const x2 = d.left + d.width / 2 - rect.left - 3;
+          const y2 = d.top + d.height / 2 - rect.top;
+          const dx = Math.max(28, Math.abs(x2 - x1) * 0.45);
+
+          const path = document.createElementNS(ns, "path");
+          path.setAttribute("d", `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", COLORS[type] || COLORS.value);
+          path.setAttribute("stroke-width", "1.75");
+          path.setAttribute("stroke-opacity", "0.9");
+          path.setAttribute("marker-end", `url(#arrow-${graph.closest("section").id}-${type})`);
+          svg.appendChild(path);
+        }
+      }
+
+      const graphs = Array.from(document.querySelectorAll(".graph"));
+      const renderAll = () => graphs.forEach(drawGraph);
+      const ro = new ResizeObserver(renderAll);
+      graphs.forEach((g) => ro.observe(g));
+      window.addEventListener("load", renderAll);
+      renderAll();
+    })();
+  </script>
 </body>
 </html>
