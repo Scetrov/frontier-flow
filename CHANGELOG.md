@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. Releases are managed by [release-please](https://github.com/googleapis/release-please) from Conventional Commit messages.
 
+## [0.14.1](https://github.com/Scetrov/frontier-flow/compare/v0.14.0...v0.14.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** patch semver ReDoS vulnerability ([#182](https://github.com/Scetrov/frontier-flow/issues/182)) ([64a3098](https://github.com/Scetrov/frontier-flow/commit/64a30982f16213aca953d10d0c1aa9757e1f9d60))
+
 ## [0.14.0](https://github.com/Scetrov/frontier-flow/compare/v0.13.6...v0.14.0) (2026-12-09)
 
 
