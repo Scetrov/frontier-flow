@@ -10,7 +10,7 @@
         "@mysten/sui": "3.1.2",
         "@mysten/wallet-standard": "0.22.5",
         "@mysten/walrus": "2.0.5",
-        "@netlify/functions": "^6.2.0",
+        "@netlify/functions": "^7.0.0",
         "@tanstack/react-query": "^5.108.7",
         "@types/dagre": "^0.7.53",
         "@xyflow/react": "^13.0.3",
@@ -190,13 +190,13 @@
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.1.1", "", { "dependencies": { "@emnapi/core": "^1.7.1", "@emnapi/runtime": "^1.7.1", "@tybys/wasm-util": "^0.10.1" } }, "sha512-p64ah1M1ld8xjWv3qbvFwHiFVWrq1yFvV4f7w+mzaqiR4IlSgkqhcRdHwsGgomwzBH51sRY4NEowLxnaBjcW/A=="],
 
-    "@netlify/cache": ["@netlify/cache@4.2.2", "", { "dependencies": { "@netlify/runtime-utils": "3.1.0" } }, "sha512-465pszTiI4m5b+K92Akg3F2Bh59FQWWV5jPEOwDdwcWdsCRwWkYlzhFD5kJc9mFGj8snaQ0SShFEK+BVJxM3bw=="],
+    "@netlify/cache": ["@netlify/cache@4.2.3", "", { "dependencies": { "@netlify/runtime-utils": "3.1.0" } }, "sha512-Eq7bvmzKSziajdxx5p33PgV/Kcj5ggSjagWthttjMBd/Uyn5exCuR6ZNhuRy9yG09rv3fo29K5O9DNQS9Vs/2A=="],
 
-    "@netlify/functions": ["@netlify/functions@6.2.0", "", { "dependencies": { "@netlify/cache": "4.2.2", "@netlify/types": "3.3.1" } }, "sha512-aKbKyplGEHyXaemjXK/wFtomwduWfgXw5Ai4L0DL8muxMgFe0SP9McKO+cXSntoOosR6P7a7tnKG7piWYK9Cpg=="],
+    "@netlify/functions": ["@netlify/functions@7.0.0", "", { "dependencies": { "@netlify/cache": "4.2.3", "@netlify/types": "4.0.0" } }, "sha512-TcpE0urAcxrIhsgjav6nU/VN6cxrYDoCB/Etwi5HL9UDIQ3NTiaSRdsavxJn/N/CY+/dmqpPKQhFtTxB0S2y2g=="],
 
     "@netlify/runtime-utils": ["@netlify/runtime-utils@3.1.0", "", {}, "sha512-mzlRsXQCo9a9Y4W/jiKvPrDOgmoVu+QIsQ2Lehi7hFJD7KlvEsCucJ2i1DOgN3LpYVbo8gyrxmGZFT2Jlf6SHA=="],
 
-    "@netlify/types": ["@netlify/types@3.3.1", "", {}, "sha512-LwPy3VpwMTETniJEgLr67yP8Rt8eORZaQ/NwVXhOOkv9q1F2SANSoJbfkhEmyLpwQ/aoPTAi0bULBDlFHXwEQA=="],
+    "@netlify/types": ["@netlify/types@4.0.0", "", {}, "sha512-3bGJwWDkGCoPCO1n2o6cwVc9v6YDBXF+2u3VFyWjuWz3oayheeLvWCWjHcq+pURm3QoXwyv7crYO6veRbCPdQw=="],
 
     "@noble/ciphers": ["@noble/ciphers@2.4.0", "", {}, "sha512-AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw=="],
 
