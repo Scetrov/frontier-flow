@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. Releases are managed by [release-please](https://github.com/googleapis/release-please) from Conventional Commit messages.
 
+## [0.14.2](https://github.com/Scetrov/frontier-flow/compare/v0.14.1...v0.14.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** patch Vite security vulnerability ([#184](https://github.com/Scetrov/frontier-flow/issues/184)) ([caa9421](https://github.com/Scetrov/frontier-flow/commit/caa9421893d8adce6055a23c18f88904194debd8))
+
 ## [0.14.1](https://github.com/Scetrov/frontier-flow/compare/v0.14.0...v0.14.1) (2026-12-16)
 
 
