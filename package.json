@@ -42,7 +42,7 @@
     "bun": ">=1.0.0"
   },
   "dependencies": {
-    "@netlify/functions": "^6.2.0",
+    "@netlify/functions": "^7.0.0",
     "@mysten/dapp-kit-core": "2.0.5",
     "@mysten/dapp-kit-react": "3.0.5",
     "@mysten/sui": "3.1.2",
