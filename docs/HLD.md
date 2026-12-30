@@ -109,7 +109,7 @@ The application models game automation logic (e.g., EVE Frontier mechanics) wher
 
 | Package                | Version             | Purpose                          |
 | ---------------------- | ------------------- | -------------------------------- |
-| `rolldown-vite`        | 7.3.1               | Build tool (Rolldown fork)       |
+| `vite`                 | 8.1.7               | Build tool (Rolldown backend)    |
 | `typescript`           | ~5.9.3              | Type checking                    |
 | `tailwindcss`          | ^4.1.18             | Utility-first CSS framework      |
 | `@tailwindcss/postcss` | ^4.1.18             | PostCSS integration for Tailwind |
