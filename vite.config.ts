@@ -35,28 +35,14 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks(id) {
-          if (!id.includes("node_modules")) {
-            return undefined;
-          }
-
-          if (id.includes("@xyflow/react") || id.includes("dagre")) {
-            return "flow-vendor";
-          }
-
-          if (id.includes("@mysten/dapp-kit") || id.includes("@mysten/sui") || id.includes("@mysten/wallet-standard") || id.includes("@tanstack/react-query")) {
-            return "wallet-vendor";
-          }
-
-          if (id.includes("highlight.js")) {
-            return "code-vendor";
-          }
-
-          if (id.includes("react") || id.includes("scheduler")) {
-            return "react-vendor";
-          }
-
-          return undefined;
+        codeSplitting: {
+          groups: [
+            { name: "flow-vendor", test: /\/node_modules\/.*(?:@xyflow\/react|dagre)/ },
+            { name: "wallet-vendor", test: /\/node_modules\/.*(?:@mysten\/(?:dapp-kit|sui|wallet-standard)|@tanstack\/react-query)/ },
+            { name: "code-vendor", test: /\/node_modules\/.*highlight\.js/ },
+            // Match React last so React-related flow and wallet packages keep their own groups.
+            { name: "react-vendor", test: /\/node_modules\/.*(?:react|scheduler)/, priority: -1 },
+          ],
         },
       },
     },

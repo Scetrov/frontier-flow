@@ -69,8 +69,8 @@ original-id = "0xddd"
     const observed = await refreshPublishedWorldPackageManifest({ fetchFn, storage: window.localStorage });
 
     // Observation is returned for drift detection.
-    expect(observed["testnet:stillness"]?.worldPackageId).toBe("0xaaa");
-    expect(observed["testnet:utopia"]?.worldPackageId).toBe("0xccc");
+    expect(observed["testnet:stillness"].worldPackageId).toBe("0xaaa");
+    expect(observed["testnet:utopia"].worldPackageId).toBe("0xccc");
 
     // The active bundle is NOT modified by the observation.
     expect(getPackageReferenceBundle("testnet:stillness").worldPackageId).toBe(
@@ -124,8 +124,8 @@ toolchain-version = "1.68.0"
     };
 
     const observed = await refreshPublishedWorldPackageManifest({ fetchFn, storage: window.localStorage });
-    expect(observed["testnet:stillness"]?.worldPackageId).toBe("0xaaa");
-    expect(observed["testnet:utopia"]?.worldPackageId).toBe("0xccc");
+    expect(observed["testnet:stillness"].worldPackageId).toBe("0xaaa");
+    expect(observed["testnet:utopia"].worldPackageId).toBe("0xccc");
   });
 
   it("exposes deploy-grade source metadata for each supported target", () => {
